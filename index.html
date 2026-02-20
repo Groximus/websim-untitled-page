@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <title></title>
   <!-- Single-file setup: all CSS/JS must stay in this file; future prompts should NOT create more files -->
-  <style>
     /* Layout reset for product items */
     .widget-product-grid .product-item,
     .widget-product-grid .product-item-info,
@@ -729,13 +728,230 @@
     </div>
 </div><div data-content-type="text" data-appearance="default" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-element="main"></div></div></div>
 <script>
-  // Inserta un video vertical 9:16 antes de cada bloque "product photo product-item-photo"
-  // que se encuentre dentro de un contenedor con la clase "widget-product-grid"
-  // Muestra primero una miniatura con botón de reproducción al estilo YouTube Shorts.
+  // Comprehensive product grid transformation script
   (function () {
     var videoId = "8qzyw6sX_sg";
     var videoUrl = "https://www.youtube.com/embed/" + videoId + "?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1&autoplay=1";
     var thumbnailUrl = "https://i.ytimg.com/vi/" + videoId + "/sd2.jpg";
+
+    function applyStyles() {
+      // Apply all CSS transformations via JavaScript
+      var gridContainers = document.querySelectorAll(".widget-product-grid");
+      
+      gridContainers.forEach(function(grid) {
+        // Style product items
+        var items = grid.querySelectorAll(".product-item");
+        items.forEach(function(item) {
+          item.style.margin = "0";
+          item.style.padding = "0";
+          item.style.boxSizing = "border-box";
+          item.style.overflow = "hidden";
+          item.style.maxWidth = "100%";
+          item.style.display = "flex";
+          item.style.flexDirection = "column";
+          item.style.borderRadius = "14px";
+          item.style.background = "#ffffff";
+        });
+
+        // Style product items container
+        var itemsContainer = grid.querySelector(".product-items");
+        if (itemsContainer) {
+          itemsContainer.style.display = "flex";
+          itemsContainer.style.justifyContent = "center";
+          itemsContainer.style.flexWrap = "wrap";
+          itemsContainer.style.gap = "1rem";
+        }
+
+        // Style product-item-info with grid layout
+        var infos = grid.querySelectorAll(".product-item-info");
+        infos.forEach(function(info) {
+          info.style.margin = "0";
+          info.style.padding = "0.6rem";
+          info.style.boxSizing = "border-box";
+          info.style.display = "grid";
+          info.style.gridTemplateColumns = "minmax(80px, 100px) minmax(0, 1fr)";
+          info.style.gridTemplateRows = "auto 1fr auto";
+          info.style.gridTemplateAreas = '"video video" "image info" "cta cta"';
+          info.style.columnGap = "0.5rem";
+          info.style.rowGap = "0.35rem";
+          info.style.alignItems = "start";
+          info.style.width = "100%";
+          info.style.maxWidth = "100%";
+          info.style.height = "100%";
+        });
+
+        // Style video wrappers
+        var videos = grid.querySelectorAll(".short-video-wrapper");
+        videos.forEach(function(v) {
+          v.style.gridArea = "video";
+          v.style.width = "100%";
+          v.style.margin = "0";
+        });
+
+        // Style photo containers
+        var photos = grid.querySelectorAll(".product.photo.product-item-photo");
+        photos.forEach(function(photo) {
+          photo.style.gridArea = "image";
+          photo.style.width = "100%";
+          photo.style.maxWidth = "100%";
+          photo.style.overflow = "hidden";
+          photo.style.margin = "0";
+          photo.style.padding = "0";
+          photo.style.boxSizing = "border-box";
+        });
+
+        // Style image containers and wrappers
+        var imgContainers = grid.querySelectorAll(".product-image-container, .product-image-wrapper");
+        imgContainers.forEach(function(c) {
+          c.style.width = "100%";
+          c.style.maxWidth = "100%";
+        });
+
+        var imgWrappers = grid.querySelectorAll(".product-image-wrapper");
+        imgWrappers.forEach(function(w) {
+          w.style.display = "block";
+          w.style.overflow = "hidden";
+        });
+
+        var imgPhotos = grid.querySelectorAll(".product-image-photo");
+        imgPhotos.forEach(function(img) {
+          img.style.width = "100%";
+          img.style.maxWidth = "100%";
+          img.style.height = "80px";
+          img.style.objectFit = "contain";
+        });
+
+        // Style product details
+        var details = grid.querySelectorAll(".product-item-details");
+        details.forEach(function(d) {
+          d.style.gridArea = "info";
+          d.style.display = "flex";
+          d.style.flexDirection = "column";
+          d.style.gap = "0.1rem";
+          d.style.fontSize = "0.8rem";
+          d.style.minHeight = "0";
+        });
+
+        // Style brand, name, price-box, actions
+        var brands = grid.querySelectorAll(".product-item-brand, .product-item-name, .price-box, .product-item-actions");
+        brands.forEach(function(b) {
+          b.style.margin = "0";
+          b.style.padding = "0";
+        });
+
+        // Style product name links
+        var nameLinks = grid.querySelectorAll(".product-item-name a");
+        nameLinks.forEach(function(link) {
+          link.style.display = "-webkit-box";
+          link.style.textDecoration = "none";
+          link.style.fontWeight = "600";
+          link.style.lineHeight = "1.2";
+          link.style.overflow = "hidden";
+          link.style.textOverflow = "ellipsis";
+          link.style.webkitLineClamp = "2";
+          link.style.webkitBoxOrient = "vertical";
+        });
+
+        // Style price boxes
+        var priceBoxes = grid.querySelectorAll(".price-box");
+        priceBoxes.forEach(function(box) {
+          box.style.display = "flex";
+          box.style.flexDirection = "column";
+          box.style.gap = "0.1rem";
+          box.style.fontSize = "0.8rem";
+          box.style.minHeight = "3rem";
+          box.style.justifyContent = "flex-start";
+        });
+
+        // Style price elements
+        var priceElements = grid.querySelectorAll(".special-price, .old-price");
+        priceElements.forEach(function(p) {
+          p.style.margin = "0";
+          p.style.lineHeight = "1.3";
+        });
+
+        // Style product-item-inner and actions
+        var inners = grid.querySelectorAll(".product-item-inner, .product-item-actions");
+        inners.forEach(function(inner) {
+          inner.style.display = "flex";
+          inner.style.flexDirection = "row";
+          inner.style.justifyContent = "flex-end";
+          inner.style.alignItems = "center";
+          inner.style.gap = "0.25rem";
+        });
+
+        var itemInners = grid.querySelectorAll(".product-item-inner");
+        itemInners.forEach(function(inner) {
+          inner.style.gridArea = "cta";
+          inner.style.alignSelf = "end";
+        });
+
+        // Style action buttons
+        var primaryActions = grid.querySelectorAll(".product-item-inner .actions-primary");
+        primaryActions.forEach(function(a) {
+          a.style.width = "auto";
+        });
+
+        var buttons = grid.querySelectorAll(".product-item button, .product-item a");
+        buttons.forEach(function(btn) {
+          btn.style.margin = "0";
+          btn.style.padding = "0.1rem 0.3rem";
+        });
+
+        var allButtons = grid.querySelectorAll(".product-item-inner .action.tocart.primary, .product-item button, .product-item .action");
+        allButtons.forEach(function(btn) {
+          btn.style.width = "auto";
+          btn.style.justifyContent = "center";
+          btn.style.textAlign = "center";
+        });
+
+        // Style Agregar buttons specifically
+        var agregarButtons = grid.querySelectorAll(".product-item-inner .action.tocart.primary");
+        agregarButtons.forEach(function(btn) {
+          btn.style.backgroundColor = "#353535";
+          btn.style.borderRadius = "3px";
+          btn.style.color = "#ffffff";
+          btn.style.padding = "0.3rem 0.6rem";
+          btn.style.background = "#353535";
+          btn.style.border = "none";
+        });
+
+        // Hide secondary actions
+        var secondaryActions = grid.querySelectorAll(".product.actions.product-item-actions");
+        secondaryActions.forEach(function(a) {
+          a.style.display = "none";
+        });
+
+        // Hide installments
+        var installments = grid.querySelectorAll(".installments");
+        installments.forEach(function(i) {
+          i.style.display = "none";
+        });
+
+        // Hide wishlist buttons
+        var wishlist = grid.querySelectorAll(".action.towishlist");
+        wishlist.forEach(function(w) {
+          w.style.display = "none";
+        });
+
+        // Hide gallery controls
+        var slickSlides = grid.querySelectorAll(".product-gallery .slick-track .slick-slide:not(:first-child)");
+        slickSlides.forEach(function(s) {
+          s.style.display = "none";
+        });
+
+        var slickControls = grid.querySelectorAll(".product-gallery .slick-arrow, .product-gallery .slick-dots");
+        slickControls.forEach(function(c) {
+          c.style.display = "none";
+        });
+
+        var slickContainers = grid.querySelectorAll(".product-gallery .slick-list, .product-gallery .slick-track");
+        slickContainers.forEach(function(c) {
+          c.style.overflow = "hidden";
+          c.style.transform = "none";
+        });
+      });
+    }
 
     function createShortsOverlay() {
       var wrapper = document.createElement("div");
@@ -747,7 +963,7 @@
       overlay.className = "ytp-cued-thumbnail-overlay";
       overlay.style.position = "relative";
       overlay.style.width = "100%";
-      overlay.style.paddingBottom = "177.78%"; // 9:16
+      overlay.style.paddingBottom = "177.78%";
       overlay.style.overflow = "hidden";
       overlay.style.borderRadius = "12px";
       overlay.style.backgroundColor = "#000";
@@ -790,10 +1006,7 @@
       path1.setAttribute("clip-rule", "evenodd");
       path1.setAttribute("fill-rule", "evenodd");
       path1.setAttribute("fill", "#f00");
-      path1.setAttribute(
-        "d",
-        "M83.99 10.81C90.08 21.24 86.62 34.66 76.26 40.79L69.05 45.06L74.17 47.38C81.58 50.74 86.52 57.99 86.96 66.17C87.40 74.34 83.27 82.09 76.26 86.24L32.76 111.97C22.41 118.10 9.08 114.61 3.00 104.18C-3.08 93.75 .37 80.33 10.73 74.20L17.94 69.93L12.82 67.61C5.41 64.25 .47 57.00 .03 48.82C-0.40 40.65 3.72 32.90 10.73 28.75L54.23 3.02C64.58 -3.10 77.91 .38 83.99 10.81Z"
-      );
+      path1.setAttribute("d", "M83.99 10.81C90.08 21.24 86.62 34.66 76.26 40.79L69.05 45.06L74.17 47.38C81.58 50.74 86.52 57.99 86.96 66.17C87.40 74.34 83.27 82.09 76.26 86.24L32.76 111.97C22.41 118.10 9.08 114.61 3.00 104.18C-3.08 93.75 .37 80.33 10.73 74.20L17.94 69.93L12.82 67.61C5.41 64.25 .47 57.00 .03 48.82C-0.40 40.65 3.72 32.90 10.73 28.75L54.23 3.02C64.58 -3.10 77.91 .38 83.99 10.81Z");
 
       var path2 = document.createElementNS(svgNS, "path");
       path2.setAttribute("clip-rule", "evenodd");
@@ -809,7 +1022,6 @@
       overlay.appendChild(button);
       wrapper.appendChild(overlay);
 
-      // Al hacer clic en el botón, se reemplaza el overlay por el iframe del Short
       button.addEventListener("click", function () {
         if (wrapper.dataset.playing === "1") return;
         wrapper.dataset.playing = "1";
@@ -841,26 +1053,14 @@
     function insertVideoBeforePhotos() {
       var photoBlocks = document.querySelectorAll(".widget-product-grid .product.photo.product-item-photo");
       photoBlocks.forEach(function (photo) {
-        // Evitar insertar el video más de una vez
         if (photo.previousElementSibling && photo.previousElementSibling.classList.contains("short-video-wrapper")) {
           return;
         }
-
         var wrapper = createShortsOverlay();
         photo.parentNode.insertBefore(wrapper, photo);
       });
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", insertVideoBeforePhotos);
-    } else {
-      insertVideoBeforePhotos();
-    }
-  })();
-</script>
-<script>
-  // Reemplaza los carruseles de producto por una sola imagen (la primera del carrusel)
-  (function () {
     function simplifyGalleries() {
       var galleries = document.querySelectorAll(".widget-product-grid .product.photo.product-item-photo .product-gallery");
       galleries.forEach(function (gallery) {
@@ -871,7 +1071,6 @@
         if (!photoContainer) return;
 
         var clonedAnchor = firstAnchor.cloneNode(true);
-        // Asegurar que sea focusable
         clonedAnchor.tabIndex = 0;
 
         gallery.parentNode.insertBefore(clonedAnchor, gallery);
@@ -879,33 +1078,24 @@
       });
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", simplifyGalleries);
-    } else {
-      simplifyGalleries();
-    }
-  })();
-</script>
-<script>
-  // Standardize all price boxes to show both special and old prices
-  (function () {
     function standardizePrices() {
       var priceBoxes = document.querySelectorAll(".widget-product-grid .price-box");
       priceBoxes.forEach(function (box) {
-        // Check if it already has special-price and old-price
         var hasSpecial = box.querySelector(".special-price");
         var hasOld = box.querySelector(".old-price");
         
         if (hasSpecial && hasOld) {
-          // Already has both, no action needed
+          var specialPriceEl = hasSpecial.querySelector(".price");
+          var oldPriceEl = hasOld.querySelector(".price");
+          if (specialPriceEl && oldPriceEl && specialPriceEl.textContent.trim() === oldPriceEl.textContent.trim()) {
+            hasOld.style.visibility = "hidden";
+          }
           return;
         }
         
-        // Find the main price container
         var priceContainer = box.querySelector(".price-container");
         if (!priceContainer) return;
         
-        // Clone the price container for both special and old
         var specialSpan = document.createElement("span");
         specialSpan.className = "special-price";
         var specialContainer = priceContainer.cloneNode(true);
@@ -934,28 +1124,29 @@
         }
         oldSpan.appendChild(oldContainer);
         
-        // Clear the box and add the new structure
         box.innerHTML = "";
         box.appendChild(specialSpan);
         box.appendChild(oldSpan);
 
-        // If both prices are the same, hide the "old" price but keep its space
         var specialPriceEl = specialSpan.querySelector(".price");
         var oldPriceEl = oldSpan.querySelector(".price");
-        if (
-          specialPriceEl &&
-          oldPriceEl &&
-          specialPriceEl.textContent.trim() === oldPriceEl.textContent.trim()
-        ) {
+        if (specialPriceEl && oldPriceEl && specialPriceEl.textContent.trim() === oldPriceEl.textContent.trim()) {
           oldSpan.style.visibility = "hidden";
         }
       });
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", standardizePrices);
-    } else {
+    function init() {
+      simplifyGalleries();
+      insertVideoBeforePhotos();
       standardizePrices();
+      applyStyles();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
     }
   })();
 </script>
