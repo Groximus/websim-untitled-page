@@ -5,59 +5,15 @@
   <title></title>
   <!-- Single-file setup: all CSS/JS must stay in this file; future prompts should NOT create more files -->
   <style>
-    /* Single-file setup: all CSS/JS must stay in this file; future prompts should NOT create more files */
-    [class^="icon-"], [class*=" icon-"] { display: inline-block; text-decoration: none; }
-
-    @media (min-width: 768px), print {
-      .products-grid .product-items, .product-items.widget-product-carousel { margin: 0px -8px; }
-        .products-grid .product-items .product-item, .product-items.widget-product-carousel .product-item { border: 8px solid transparent; }
-        .abs-grid-1column .product-items, .products-grid .product-items { grid-template-columns: repeat(4, 25%); }
-        .product-item .product-item-info { padding: 10px; transition: box-shadow 0.3s; }
-        .product-item .product-item-name { margin: 5px 0px 10px; }
-        .product-item .price-box { flex-direction: row; }
-        .product-item .product-item-inner .product-item-actions .actions-primary .action.tocart { font-size: 16px; }
-    }
-
-    @media (min-width: 768px) and (max-width: 1024px), print and (max-width: 1024px) {
-      div[data-content-type="slider"]:not([data-items-tablet]), div[data-content-type="slider"][data-items-tablet="1"] { visibility: visible; }
-    }
-
-    @media (min-width: 768px) and (max-width: 1024px), print and (max-width: 1024px) {
-      [data-content-type="products"][data-grid-size-tablet="4"] .product-items { grid-template-columns: repeat(4, 25%); }
-    }
-
-    @media (min-width: 769px), print {
-      .products-grid .product-items, .product-items.widget-product-carousel { margin: 0px -8px; }
-        .products-grid .product-items .product-item, .product-items.widget-product-carousel .product-item { border: 8px solid transparent; }
-        .abs-grid-1column .product-items, .products-grid .product-items { grid-template-columns: repeat(4, 25%); }
-        .product-item .product-item-info { padding: 10px; transition: box-shadow 0.3s; }
-        .product-item .product-item-name { margin: 5px 0px 10px; }
-        .product-item .price-box { flex-direction: row; }
-        .product-item .product-item-inner .product-item-actions .actions-primary .action.tocart { font-size: 16px; }
-    }
-
-    @media (min-width: 769px) and (max-width: 1024px), print and (max-width: 1024px) {
-      div[data-content-type="slider"]:not([data-items-tablet]), div[data-content-type="slider"][data-items-tablet="1"] { visibility: visible; }
-    }
-
-    @media (min-width: 769px) and (max-width: 1024px), print and (max-width: 1024px) {
-      [data-content-type="products"][data-grid-size-tablet="4"] .product-items { grid-template-columns: repeat(4, 25%); }
-    }
-
-    @media (min-width: 1024px), print {
-      div[data-content-type="slider"]:not([data-items-desktop]), div[data-content-type="slider"][data-items-desktop="1"] { visibility: visible; }
-        .abs-grid-1column .product-items, .products-grid .product-items { grid-template-columns: repeat(5, 20%); }
-        [data-content-type="products"][data-grid-size-desktop="5"] .product-items { grid-template-columns: repeat(5, 20%); }
-    }
-
-    @media (min-width: 1280px), print {
-      .slick-arrow.slick-prev { left: -30px; }
-        .slick-arrow.slick-next { right: -30px; }
-    }
+    /* Intentionally left blank */
   </style>
 </head>
 <body>
-<ol class="product-items widget-product-grid centered-items ">
+<div data-content-type="row" data-appearance="contained" data-element="main"><div data-enable-parallax="0" data-parallax-speed="0.5" data-background-images="{}" data-background-type="image" data-video-loop="true" data-video-play-only-visible="true" data-video-lazy-load="true" data-video-fallback-src="" data-video-fallback-src-mobile="" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-element="inner" data-pb-style="MI5X0FX"><div data-content-type="products" data-appearance="grid" data-show-gallery="" data-show-video="" data-show-add-to-cart="" data-show-qty="" data-show-qty-controls="" data-qty-synchronized="" data-show-sku="" data-show-description="" data-show-wishlist="" data-show-compare="" data-show-brands="" data-show-brands-logo="" data-show-brands-name="" data-show-badges="1" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-grid-size-desktop="5" data-grid-size-tablet="4" data-grid-size-mobile="3" data-grid-size-mobile-small="2" data-center-items="" data-product-view-type="" data-element="main">    
+    <div id="widget-product-grid-69985ee906f15" class="block widget block-products-list grid">
+                <div class="block-content">
+            <div class="products-grid grid">
+                <ol class="product-items widget-product-grid centered-items ">
                                                                     <li class="product-item ">
                             <div class="product-item-info  ">
                                                                                                     <div class="product photo product-item-photo"><div style="display: block;" class="prlabel-container list">
@@ -153,35 +109,40 @@
     </div>
 </a>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.share-button').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var parent = btn.parentElement;
-                var skuName = parent.getAttribute('data-product-name');
-                var skuLink = parent.getAttribute('data-product-link');
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
+            try {
+               await navigator.share({
+                    title: mame,
+                    text: mame,
+                    url: link
+                })
+            } catch (error) {
+                console.log(error)
+            }
+        }
 
-                if (navigator.share) {
-                    navigator.share({
-                        title: skuName,
-                        text: skuName,
-                        url: skuLink
-                    }).catch(function (error) {
-                        console.log(error);
-                    });
-                }
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML =
-                        '<a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=' + skuLink + '" target="_blank"></a>' +
-                        '<a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=' + skuLink + '" target="_blank"></a>' +
-                        '<a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=' + skuLink + '" target="_blank"></a>';
-                    parent.appendChild(tooltip);
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
+                    <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
+                    <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
+                    <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
-            });
+                $(this).parent().toggleClass('_active');
+            }
+
         });
+
     });
 </script>
                                             </div>
@@ -193,15 +154,15 @@
                             <div class="product-item-info  ">
                                                                                                     <div class="product photo product-item-photo"><div style="display: block;" class="prlabel-container list">
     </div>
-                                        <div data-role="product-listing-gallery" class="product-gallery pagebuilder-slider slick-initialized slick-slider slick-dotted" data-content-type="slider" data-appearance="default" data-element="main" data-autoplay="false" data-autoplay-speed="4000" data-infinite-loop="false" data-fase="false" data-carousel-mode="default" data-grid-size-desktop="1" data-grid-size-tablet="1" data-grid-size-mobile="1" data-grid-size-mobile-small="1" data-center-items="1" data-show-arrows="true" data-hide-arrows-mobile="0" data-hide-arrows-desktop="0" data-show-dots="true" data-hide-dots-mobile="0" data-hide-dots-desktop="0" data-stage-padding="0" data-stage-padding-left="" data-stage-padding-left-desktop="" data-stage-padding-right="" data-stage-padding-right-desktop="" data-center-padding="" data-timeout="50"><button class="slick-prev slick-arrow slick-disabled" aria-label="Previous" type="button" aria-disabled="true" style="display: inline-block;">Previous</button><div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 513px; transform: translate3d(0px, 0px, 0px);"><div class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 171px;" role="tabpanel" id="slick-slide20"><div><div class="product-gallery-item" data-content-type="slide" style="width: 100%; display: inline-block;">
-                <a href="https://www.centraloeste.com.ar/7791290796409-jabon-liquido-skip-fragancia-extraordinaria-x800ml.html" class="product-item-photo product-item-photo-link" tabindex="0">
+                                        <div data-role="product-listing-gallery" class="product-gallery pagebuilder-slider slick-initialized slick-slider slick-dotted" data-content-type="slider" data-appearance="default" data-element="main" data-autoplay="false" data-autoplay-speed="4000" data-infinite-loop="false" data-fase="false" data-carousel-mode="default" data-grid-size-desktop="1" data-grid-size-tablet="1" data-grid-size-mobile="1" data-grid-size-mobile-small="1" data-center-items="1" data-show-arrows="true" data-hide-arrows-mobile="0" data-hide-arrows-desktop="0" data-show-dots="true" data-hide-dots-mobile="0" data-hide-dots-desktop="0" data-stage-padding="0" data-stage-padding-left="" data-stage-padding-left-desktop="" data-stage-padding-right="" data-stage-padding-right-desktop="" data-center-padding="" data-timeout="50"><button class="slick-prev slick-arrow" aria-label="Previous" type="button" aria-disabled="false" style="display: inline-block;">Previous</button><div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 513px; transform: translate3d(-342px, 0px, 0px);"><div class="slick-slide slick-viewed" data-slick-index="0" aria-hidden="true" style="width: 171px;" role="tabpanel" id="slick-slide20" tabindex="-1" aria-describedby="slick-slide-control20"><div><div class="product-gallery-item" data-content-type="slide" style="width: 100%; display: inline-block;">
+                <a href="https://www.centraloeste.com.ar/7791290796409-jabon-liquido-skip-fragancia-extraordinaria-x800ml.html" class="product-item-photo product-item-photo-link" tabindex="-1">
                     <span class="product-image-container product-image-container-62220">
     <picture class="product-image-wrapper ">
         <img class="product-image-photo" src="https://www.centraloeste.com.ar/media/catalog/product/cache/ad1bd1e1ac4946c6235323d7ee442685/7/7/7791290796409.jpg" loading="lazy" width="400" height="400" alt="Jabon Liquido Skip Fragancia Extraordinaria x800ml">
     </picture></span>
 
                 </a>
-            </div></div></div><div class="slick-slide" data-slick-index="1" aria-hidden="true" style="width: 171px;" tabindex="-1" role="tabpanel" id="slick-slide21"><div><div class="product-gallery-item" data-content-type="slide" style="width: 100%; display: inline-block;">
+            </div></div></div><div class="slick-slide slick-viewed" data-slick-index="1" aria-hidden="true" style="width: 171px;" role="tabpanel" id="slick-slide21" aria-describedby="slick-slide-control21" tabindex="-1"><div><div class="product-gallery-item" data-content-type="slide" style="width: 100%; display: inline-block;">
                 <a href="https://www.centraloeste.com.ar/7791290796409-jabon-liquido-skip-fragancia-extraordinaria-x800ml.html" class="product-item-photo product-item-photo-link" tabindex="-1">
                     <span class="product-image-container product-image-container-62220">
     <picture class="product-image-wrapper ">
@@ -209,8 +170,8 @@
     </picture></span>
 
                 </a>
-            </div></div></div><div class="slick-slide" data-slick-index="2" aria-hidden="true" style="width: 171px;" tabindex="-1" role="tabpanel" id="slick-slide22"><div><div class="product-gallery-item" data-content-type="slide" style="width: 100%; display: inline-block;">
-                <a href="https://www.centraloeste.com.ar/7791290796409-jabon-liquido-skip-fragancia-extraordinaria-x800ml.html" class="product-item-photo product-item-photo-link" tabindex="-1">
+            </div></div></div><div class="slick-slide slick-viewed slick-current slick-active" data-slick-index="2" aria-hidden="false" style="width: 171px;" role="tabpanel" id="slick-slide22" aria-describedby="slick-slide-control22"><div><div class="product-gallery-item" data-content-type="slide" style="width: 100%; display: inline-block;">
+                <a href="https://www.centraloeste.com.ar/7791290796409-jabon-liquido-skip-fragancia-extraordinaria-x800ml.html" class="product-item-photo product-item-photo-link" tabindex="0">
                             <style>.product-image-container-62220 {width: 400px;}
 .product-image-container-62220 span.product-image-wrapper {padding-bottom: 100%;}</style><span class="product-image-container product-image-container-62220">
     <picture class="product-image-wrapper ">
@@ -218,7 +179,7 @@
     </picture></span>
 
                 </a>
-            </div></div></div></div></div><button class="slick-next slick-arrow" aria-label="Next" type="button" style="display: inline-block;" aria-disabled="false">Next</button><ul class="slick-dots" style="" role="tablist"><li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control20" aria-controls="slick-slide20" aria-label="1 of 3" tabindex="0" aria-selected="true">1</button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control21" aria-controls="slick-slide21" aria-label="2 of 3" tabindex="-1">2</button></li><li role="presentation"><button type="button" role="tab" id="slick-slide-control22" aria-controls="slick-slide22" aria-label="3 of 3" tabindex="-1">3</button></li></ul></div>                                                                            </div>
+            </div></div></div></div></div><button class="slick-next slick-arrow slick-disabled" aria-label="Next" type="button" style="display: inline-block;" aria-disabled="true">Next</button><ul class="slick-dots" style="" role="tablist"><li class="" role="presentation"><button type="button" role="tab" id="slick-slide-control20" aria-controls="slick-slide20" aria-label="1 of 3" tabindex="-1">1</button></li><li role="presentation" class=""><button type="button" role="tab" id="slick-slide-control21" aria-controls="slick-slide21" aria-label="2 of 3" tabindex="-1">2</button></li><li role="presentation" class="slick-active"><button type="button" role="tab" id="slick-slide-control22" aria-controls="slick-slide22" aria-label="3 of 3" tabindex="0" aria-selected="true">3</button></li></ul></div>                                                                            </div>
                                                                 
 
 
@@ -283,35 +244,40 @@
     </div>
 </a>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.share-button').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var parent = btn.parentElement;
-                var skuName = parent.getAttribute('data-product-name');
-                var skuLink = parent.getAttribute('data-product-link');
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
+            try {
+               await navigator.share({
+                    title: mame,
+                    text: mame,
+                    url: link
+                })
+            } catch (error) {
+                console.log(error)
+            }
+        }
 
-                if (navigator.share) {
-                    navigator.share({
-                        title: skuName,
-                        text: skuName,
-                        url: skuLink
-                    }).catch(function (error) {
-                        console.log(error);
-                    });
-                }
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML =
-                        '<a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=' + skuLink + '" target="_blank"></a>' +
-                        '<a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=' + skuLink + '" target="_blank"></a>' +
-                        '<a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=' + skuLink + '" target="_blank"></a>';
-                    parent.appendChild(tooltip);
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
+                    <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
+                    <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
+                    <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
-            });
+                $(this).parent().toggleClass('_active');
+            }
+
         });
+
     });
 </script>
                                             </div>
@@ -395,35 +361,40 @@
     </div>
 </a>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.share-button').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var parent = btn.parentElement;
-                var skuName = parent.getAttribute('data-product-name');
-                var skuLink = parent.getAttribute('data-product-link');
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
+            try {
+               await navigator.share({
+                    title: mame,
+                    text: mame,
+                    url: link
+                })
+            } catch (error) {
+                console.log(error)
+            }
+        }
 
-                if (navigator.share) {
-                    navigator.share({
-                        title: skuName,
-                        text: skuName,
-                        url: skuLink
-                    }).catch(function (error) {
-                        console.log(error);
-                    });
-                }
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML =
-                        '<a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=' + skuLink + '" target="_blank"></a>' +
-                        '<a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=' + skuLink + '" target="_blank"></a>' +
-                        '<a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=' + skuLink + '" target="_blank"></a>';
-                    parent.appendChild(tooltip);
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
+                    <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
+                    <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
+                    <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
-            });
+                $(this).parent().toggleClass('_active');
+            }
+
         });
+
     });
 </script>
                                             </div>
@@ -507,35 +478,40 @@
     </div>
 </a>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.share-button').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var parent = btn.parentElement;
-                var skuName = parent.getAttribute('data-product-name');
-                var skuLink = parent.getAttribute('data-product-link');
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
+            try {
+               await navigator.share({
+                    title: mame,
+                    text: mame,
+                    url: link
+                })
+            } catch (error) {
+                console.log(error)
+            }
+        }
 
-                if (navigator.share) {
-                    navigator.share({
-                        title: skuName,
-                        text: skuName,
-                        url: skuLink
-                    }).catch(function (error) {
-                        console.log(error);
-                    });
-                }
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML =
-                        '<a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=' + skuLink + '" target="_blank"></a>' +
-                        '<a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=' + skuLink + '" target="_blank"></a>' +
-                        '<a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=' + skuLink + '" target="_blank"></a>';
-                    parent.appendChild(tooltip);
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
+                    <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
+                    <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
+                    <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
-            });
+                $(this).parent().toggleClass('_active');
+            }
+
         });
+
     });
 </script>
                                             </div>
@@ -691,6 +667,13 @@
                             </div>
                         </li>
                                     </ol>
+            </div>
+            
+                            
+            
+                    </div>
+    </div>
+</div><div data-content-type="text" data-appearance="default" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-element="main"></div></div></div>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
