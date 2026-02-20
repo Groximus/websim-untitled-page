@@ -21,6 +21,8 @@
     .widget-product-grid .product-item {
       overflow: hidden;
       max-width: 100%;
+      display: flex;
+      flex-direction: column;
     }
     
     .widget-product-grid .product-items {
@@ -40,7 +42,7 @@
     .widget-product-grid .product-item-info {
       display: grid;
       grid-template-columns: minmax(80px, 100px) minmax(0, 1fr);
-      grid-template-rows: auto auto auto;
+      grid-template-rows: auto 1fr auto;
       grid-template-areas:
         "video  video"
         "image  info"
@@ -50,6 +52,7 @@
       align-items: start;
       width: 100%;
       max-width: 100%;
+      height: 100%;
     }
 
     /* Video on top, full width */
@@ -89,6 +92,7 @@
       flex-direction: column;
       gap: 0.1rem;
       font-size: 0.8rem;
+      min-height: 0;
     }
 
     .widget-product-grid .product-item-brand,
@@ -134,22 +138,33 @@
       padding: 0.1rem 0.3rem !important;
     }
 
-    /* Compact CTA row at the bottom spanning full width (like "Comprar") */
+    /* Make CTA row stick to the bottom of each card and remove button background/border */
     .widget-product-grid .product-item-inner,
     .widget-product-grid .product.actions.product-item-actions {
       grid-area: cta;
       justify-content: center;
     }
+
     .widget-product-grid .product-item-inner .actions-primary,
     .widget-product-grid .product.actions.product-item-actions .actions-secondary {
       width: 100%;
     }
+
     .widget-product-grid .product-item-inner .action.tocart.primary,
-    .widget-product-grid .product.actions.product-item-actions .action {
+    .widget-product-grid .product.actions.product-item-actions .action,
+    .widget-product-grid .product-item button,
+    .widget-product-grid .product-item .action {
       width: 100%;
       justify-content: center;
       text-align: center;
+      background: none !important;
+      background-color: transparent !important;
+      border: none !important;
+      padding: 0.3rem 0.6rem !important;
     }
+
+    /* Compact CTA row at the bottom spanning full width (like "Comprar") */
+    /* (behavior now controlled and refined by the updated button/CTA styles above) */
 
     /* Only show a single image per product: hide extra slides & controls */
     .widget-product-grid .product-gallery .slick-track .slick-slide:not(:first-child) {
