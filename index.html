@@ -126,7 +126,8 @@
     .widget-product-grid .product-item-actions {
       display: flex;
       flex-direction: row;
-      justify-content: space-between;
+      justify-content: flex-end;
+      align-items: center;
       gap: 0.25rem;
     }
 
@@ -146,19 +147,20 @@
     .widget-product-grid .product-item-inner,
     .widget-product-grid .product.actions.product-item-actions {
       grid-area: cta;
-      justify-content: center;
+      justify-content: flex-end;
+      align-self: end;
     }
 
     .widget-product-grid .product-item-inner .actions-primary,
     .widget-product-grid .product.actions.product-item-actions .actions-secondary {
-      width: 100%;
+      width: auto;
     }
 
     .widget-product-grid .product-item-inner .action.tocart.primary,
     .widget-product-grid .product.actions.product-item-actions .action,
     .widget-product-grid .product-item button,
     .widget-product-grid .product-item .action {
-      width: 100%;
+      width: auto;
       justify-content: center;
       text-align: center;
       background: none !important;
