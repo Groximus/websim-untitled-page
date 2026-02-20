@@ -120,9 +120,6 @@
       display: flex;
       flex-direction: column;
       gap: 0.1rem;
-      /* Reserve enough height to accommodate special + old price so all cards align */
-      min-height: 3.4em;
-      justify-content: flex-start;
     }
 
     .widget-product-grid .product-item-inner,
@@ -217,6 +214,21 @@
     /* Hide "Guardado" (wishlist) buttons */
     .widget-product-grid .action.towishlist {
       display: none !important;
+    }
+
+    /* Ensure all price boxes have consistent height */
+    .widget-product-grid .price-box {
+      min-height: 3rem;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+    }
+
+    /* Consistent spacing for price elements */
+    .widget-product-grid .special-price,
+    .widget-product-grid .old-price {
+      margin: 0 !important;
+      line-height: 1.3 !important;
     }
   </style>
 </head>
@@ -871,6 +883,68 @@
       document.addEventListener("DOMContentLoaded", simplifyGalleries);
     } else {
       simplifyGalleries();
+    }
+  })();
+</script>
+<script>
+  // Standardize all price boxes to show both special and old prices
+  (function () {
+    function standardizePrices() {
+      var priceBoxes = document.querySelectorAll(".widget-product-grid .price-box");
+      priceBoxes.forEach(function (box) {
+        // Check if it already has special-price and old-price
+        var hasSpecial = box.querySelector(".special-price");
+        var hasOld = box.querySelector(".old-price");
+        
+        if (hasSpecial && hasOld) {
+          // Already has both, no action needed
+          return;
+        }
+        
+        // Find the main price container
+        var priceContainer = box.querySelector(".price-container");
+        if (!priceContainer) return;
+        
+        // Clone the price container for both special and old
+        var specialSpan = document.createElement("span");
+        specialSpan.className = "special-price";
+        var specialContainer = priceContainer.cloneNode(true);
+        var priceLabel = specialContainer.querySelector(".price-label");
+        if (priceLabel) {
+          priceLabel.textContent = "Special Price";
+        } else {
+          var newLabel = document.createElement("span");
+          newLabel.className = "price-label";
+          newLabel.textContent = "Special Price";
+          specialContainer.insertBefore(newLabel, specialContainer.firstChild);
+        }
+        specialSpan.appendChild(specialContainer);
+        
+        var oldSpan = document.createElement("span");
+        oldSpan.className = "old-price";
+        var oldContainer = priceContainer.cloneNode(true);
+        var oldLabel = oldContainer.querySelector(".price-label");
+        if (oldLabel) {
+          oldLabel.textContent = "Regular Price";
+        } else {
+          var newOldLabel = document.createElement("span");
+          newOldLabel.className = "price-label";
+          newOldLabel.textContent = "Regular Price";
+          oldContainer.insertBefore(newOldLabel, oldContainer.firstChild);
+        }
+        oldSpan.appendChild(oldContainer);
+        
+        // Clear the box and add the new structure
+        box.innerHTML = "";
+        box.appendChild(specialSpan);
+        box.appendChild(oldSpan);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", standardizePrices);
+    } else {
+      standardizePrices();
     }
   })();
 </script>
