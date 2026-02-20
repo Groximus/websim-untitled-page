@@ -506,11 +506,12 @@
 </div><div data-content-type="text" data-appearance="default" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-element="main"></div></div></div>
 <script>
   // Inserta un video vertical 9:16 antes de cada bloque "product photo product-item-photo"
+  // que se encuentre dentro de un contenedor con la clase "widget-product-grid"
   (function () {
     var videoUrl = "https://www.youtube.com/embed/8qzyw6sX_sg?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1";
 
     function insertVideoBeforePhotos() {
-      var photoBlocks = document.querySelectorAll(".product.photo.product-item-photo");
+      var photoBlocks = document.querySelectorAll(".widget-product-grid .product.photo.product-item-photo");
       photoBlocks.forEach(function (photo) {
         // Evitar insertar el video más de una vez
         if (photo.previousElementSibling && photo.previousElementSibling.classList.contains("short-video-wrapper")) {
