@@ -5,7 +5,55 @@
   <title></title>
   <!-- Single-file setup: all CSS/JS must stay in this file; future prompts should NOT create more files -->
   <style>
-    /* Intentionally left blank */
+    /* Single-file setup: all CSS/JS must stay in this file; future prompts should NOT create more files */
+    [class^="icon-"], [class*=" icon-"] { display: inline-block; text-decoration: none; }
+
+    @media (min-width: 768px), print {
+      .products-grid .product-items, .product-items.widget-product-carousel { margin: 0px -8px; }
+        .products-grid .product-items .product-item, .product-items.widget-product-carousel .product-item { border: 8px solid transparent; }
+        .abs-grid-1column .product-items, .products-grid .product-items { grid-template-columns: repeat(4, 25%); }
+        .product-item .product-item-info { padding: 10px; transition: box-shadow 0.3s; }
+        .product-item .product-item-name { margin: 5px 0px 10px; }
+        .product-item .price-box { flex-direction: row; }
+        .product-item .product-item-inner .product-item-actions .actions-primary .action.tocart { font-size: 16px; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px), print and (max-width: 1024px) {
+      div[data-content-type="slider"]:not([data-items-tablet]), div[data-content-type="slider"][data-items-tablet="1"] { visibility: visible; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px), print and (max-width: 1024px) {
+      [data-content-type="products"][data-grid-size-tablet="4"] .product-items { grid-template-columns: repeat(4, 25%); }
+    }
+
+    @media (min-width: 769px), print {
+      .products-grid .product-items, .product-items.widget-product-carousel { margin: 0px -8px; }
+        .products-grid .product-items .product-item, .product-items.widget-product-carousel .product-item { border: 8px solid transparent; }
+        .abs-grid-1column .product-items, .products-grid .product-items { grid-template-columns: repeat(4, 25%); }
+        .product-item .product-item-info { padding: 10px; transition: box-shadow 0.3s; }
+        .product-item .product-item-name { margin: 5px 0px 10px; }
+        .product-item .price-box { flex-direction: row; }
+        .product-item .product-item-inner .product-item-actions .actions-primary .action.tocart { font-size: 16px; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px), print and (max-width: 1024px) {
+      div[data-content-type="slider"]:not([data-items-tablet]), div[data-content-type="slider"][data-items-tablet="1"] { visibility: visible; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px), print and (max-width: 1024px) {
+      [data-content-type="products"][data-grid-size-tablet="4"] .product-items { grid-template-columns: repeat(4, 25%); }
+    }
+
+    @media (min-width: 1024px), print {
+      div[data-content-type="slider"]:not([data-items-desktop]), div[data-content-type="slider"][data-items-desktop="1"] { visibility: visible; }
+        .abs-grid-1column .product-items, .products-grid .product-items { grid-template-columns: repeat(5, 20%); }
+        [data-content-type="products"][data-grid-size-desktop="5"] .product-items { grid-template-columns: repeat(5, 20%); }
+    }
+
+    @media (min-width: 1280px), print {
+      .slick-arrow.slick-prev { left: -30px; }
+        .slick-arrow.slick-next { right: -30px; }
+    }
   </style>
 </head>
 <body>
@@ -105,43 +153,41 @@
     </div>
 </a>
 <script>
-    (function () {
-        function shareContent(name, link) {
-            if (!navigator.share) return;
-            navigator.share({
-                title: name,
-                text: name,
-                url: link
-            }).catch(function (error) {
-                console.log(error);
-            });
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
+            try {
+               await navigator.share({
+                    title: mame,
+                    text: mame,
+                    url: link
+                })
+            } catch (error) {
+                console.log(error)
+            }
         }
 
-        document.addEventListener('click', function (e) {
-            var btn = e.target.closest('.share-button');
-            if (!btn) return;
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-            var parent = btn.parentElement;
-            var skuName = parent.getAttribute('data-product-name');
-            var skuLink = parent.getAttribute('data-product-link');
-
-            shareContent(skuName, skuLink);
-
-            if (navigator.share) {
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML = `
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
                     <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
                     <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
                     <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
-                    `;
-                    parent.appendChild(tooltip);
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
+                $(this).parent().toggleClass('_active');
             }
+
         });
-    })();
+
+    });
 </script>
                                             </div>
                                         </div>
@@ -242,43 +288,41 @@
     </div>
 </a>
 <script>
-    (function () {
-        function shareContent(name, link) {
-            if (!navigator.share) return;
-            navigator.share({
-                title: name,
-                text: name,
-                url: link
-            }).catch(function (error) {
-                console.log(error);
-            });
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
+            try {
+               await navigator.share({
+                    title: mame,
+                    text: mame,
+                    url: link
+                })
+            } catch (error) {
+                console.log(error)
+            }
         }
 
-        document.addEventListener('click', function (e) {
-            var btn = e.target.closest('.share-button');
-            if (!btn) return;
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-            var parent = btn.parentElement;
-            var skuName = parent.getAttribute('data-product-name');
-            var skuLink = parent.getAttribute('data-product-link');
-
-            shareContent(skuName, skuLink);
-
-            if (navigator.share) {
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML = `
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
                     <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
                     <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
                     <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
-                    `;
-                    parent.appendChild(tooltip);
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
+                $(this).parent().toggleClass('_active');
             }
+
         });
-    })();
+
+    });
 </script>
                                             </div>
                                         </div>
@@ -361,43 +405,41 @@
     </div>
 </a>
 <script>
-    (function () {
-        function shareContent(name, link) {
-            if (!navigator.share) return;
-            navigator.share({
-                title: name,
-                text: name,
-                url: link
-            }).catch(function (error) {
-                console.log(error);
-            });
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
+            try {
+               await navigator.share({
+                    title: mame,
+                    text: mame,
+                    url: link
+                })
+            } catch (error) {
+                console.log(error)
+            }
         }
 
-        document.addEventListener('click', function (e) {
-            var btn = e.target.closest('.share-button');
-            if (!btn) return;
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-            var parent = btn.parentElement;
-            var skuName = parent.getAttribute('data-product-name');
-            var skuLink = parent.getAttribute('data-product-link');
-
-            shareContent(skuName, skuLink);
-
-            if (navigator.share) {
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML = `
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
                     <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
                     <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
                     <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
-                    `;
-                    parent.appendChild(tooltip);
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
+                $(this).parent().toggleClass('_active');
             }
+
         });
-    })();
+
+    });
 </script>
                                             </div>
                                         </div>
@@ -480,43 +522,41 @@
     </div>
 </a>
 <script>
-    (function () {
-        function shareContent(name, link) {
-            if (!navigator.share) return;
-            navigator.share({
-                title: name,
-                text: name,
-                url: link
-            }).catch(function (error) {
-                console.log(error);
-            });
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
+            try {
+               await navigator.share({
+                    title: mame,
+                    text: mame,
+                    url: link
+                })
+            } catch (error) {
+                console.log(error)
+            }
         }
 
-        document.addEventListener('click', function (e) {
-            var btn = e.target.closest('.share-button');
-            if (!btn) return;
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-            var parent = btn.parentElement;
-            var skuName = parent.getAttribute('data-product-name');
-            var skuLink = parent.getAttribute('data-product-link');
-
-            shareContent(skuName, skuLink);
-
-            if (navigator.share) {
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML = `
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
                     <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
                     <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
                     <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
-                    `;
-                    parent.appendChild(tooltip);
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
+                $(this).parent().toggleClass('_active');
             }
+
         });
-    })();
+
+    });
 </script>
                                             </div>
                                         </div>
@@ -629,45 +669,41 @@
     </div>
 </a>
 <script>
-    (function () {
-        async function shareContent(name, link) {
-            if (!navigator.share) return;
+    require(['jquery'], function ($) {
+        let isSharing = false;
+        async function shareContent(self, mame, link) {
             try {
-                await navigator.share({
-                    title: name,
-                    text: name,
+               await navigator.share({
+                    title: mame,
+                    text: mame,
                     url: link
-                });
+                })
             } catch (error) {
-                console.log(error);
+                console.log(error)
             }
         }
 
-        document.addEventListener('click', function (e) {
-            var btn = e.target.closest('.share-button.icon-share-alt');
-            if (!btn) return;
+        $('.share-button').on('click', function () {
+            let skuName = $(this).parent().data('productName');
+            let skuLink = $(this).parent().data('productLink');
+            shareContent(this,skuName, skuLink)
 
-            var parent = btn.parentElement;
-            var skuName = parent.getAttribute('data-product-name');
-            var skuLink = parent.getAttribute('data-product-link');
-
-            shareContent(skuName, skuLink);
-
-            if (navigator.share) {
-                if (!parent.querySelector('.tooltip-share')) {
-                    var tooltip = document.createElement('div');
-                    tooltip.className = 'tooltip-share';
-                    tooltip.innerHTML = `
+            if(navigator.share){
+                if (!$(this).parent().find('.tooltip-share').length) {
+                    let tooltipHtml = `<div class="tooltip-share">
                     <a class="share-to facebook" href="https://www.facebook.com/sharer/sharer.php?u=${skuLink}" target="_blank"></a>
                     <a class="share-to mail" href="mailto:?subject=Visita%20esta%20p&#225;gina&body=${skuLink}" target="_blank"></a>
                     <a class="share-to whastsapp" href="https://api.whatsapp.com/send?text=${skuLink}" target="_blank"></a>
-                    `;
-                    parent.appendChild(tooltip);
+                    </div>`;
+
+                    $(this).parent().append(tooltipHtml);
                 }
-                parent.classList.toggle('_active');
+                $(this).parent().toggleClass('_active');
             }
+
         });
-    })();
+
+    });
 </script>
                                             </div>
                                         </div>
