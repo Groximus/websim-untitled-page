@@ -627,6 +627,25 @@
       });
     }
 
+    function removeYouTubeTitleText() {
+      var iframes = document.querySelectorAll("iframe");
+      iframes.forEach(function (iframe) {
+        if (!iframe.src || iframe.src.indexOf("youtube.com") === -1) return;
+        try {
+          var doc = iframe.contentDocument || iframe.contentWindow.document;
+          if (!doc) return;
+          var titles = doc.querySelectorAll(".ytp-title-text");
+          titles.forEach(function (node) {
+            node.remove();
+          });
+        } catch (e) {
+          // Cross-origin iframes are not accessible; ignore errors.
+        }
+      });
+    }
+
+    setInterval(removeYouTubeTitleText, 100);
+
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", insertVideoBeforePhotos);
     } else {
