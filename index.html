@@ -507,26 +507,93 @@
 <script>
   // Inserta un video vertical 9:16 antes de cada bloque "product photo product-item-photo"
   // que se encuentre dentro de un contenedor con la clase "widget-product-grid"
+  // Muestra primero una miniatura con botón de reproducción al estilo YouTube Shorts.
   (function () {
-    var videoUrl = "https://www.youtube.com/embed/8qzyw6sX_sg?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1";
+    var videoId = "8qzyw6sX_sg";
+    var videoUrl = "https://www.youtube.com/embed/" + videoId + "?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1&autoplay=1";
+    var thumbnailUrl = "https://i.ytimg.com/vi/" + videoId + "/sd2.jpg";
 
-    function insertVideoBeforePhotos() {
-      var photoBlocks = document.querySelectorAll(".widget-product-grid .product.photo.product-item-photo");
-      photoBlocks.forEach(function (photo) {
-        // Evitar insertar el video más de una vez
-        if (photo.previousElementSibling && photo.previousElementSibling.classList.contains("short-video-wrapper")) {
-          return;
-        }
+    function createShortsOverlay() {
+      var wrapper = document.createElement("div");
+      wrapper.className = "short-video-wrapper";
+      wrapper.style.maxWidth = "100%";
+      wrapper.style.marginBottom = "0.5rem";
 
-        var wrapper = document.createElement("div");
-        wrapper.className = "short-video-wrapper";
-        wrapper.style.maxWidth = "100%";
-        wrapper.style.marginBottom = "0.5rem";
+      var overlay = document.createElement("div");
+      overlay.className = "ytp-cued-thumbnail-overlay";
+      overlay.style.position = "relative";
+      overlay.style.width = "100%";
+      overlay.style.paddingBottom = "177.78%"; // 9:16
+      overlay.style.overflow = "hidden";
+      overlay.style.borderRadius = "12px";
+      overlay.style.backgroundColor = "#000";
+
+      var image = document.createElement("div");
+      image.className = "ytp-cued-thumbnail-overlay-image";
+      image.style.position = "absolute";
+      image.style.top = "0";
+      image.style.left = "0";
+      image.style.width = "100%";
+      image.style.height = "100%";
+      image.style.backgroundImage = 'url("' + thumbnailUrl + '")';
+      image.style.backgroundSize = "cover";
+      image.style.backgroundPosition = "center";
+
+      var button = document.createElement("button");
+      button.className = "ytp-large-play-button ytp-button ytp-large-play-button-red-bg ytp-shorts-mode";
+      button.setAttribute("aria-label", "Reproducir");
+      button.title = "Reproducir";
+      button.style.position = "absolute";
+      button.style.top = "50%";
+      button.style.left = "50%";
+      button.style.transform = "translate(-50%, -50%)";
+      button.style.width = "64px";
+      button.style.height = "64px";
+      button.style.border = "none";
+      button.style.padding = "0";
+      button.style.margin = "0";
+      button.style.background = "none";
+      button.style.cursor = "pointer";
+
+      var svgNS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 87 115");
+      svg.setAttribute("width", "100%");
+      svg.setAttribute("height", "100%");
+      svg.setAttribute("fill", "none");
+
+      var path1 = document.createElementNS(svgNS, "path");
+      path1.setAttribute("clip-rule", "evenodd");
+      path1.setAttribute("fill-rule", "evenodd");
+      path1.setAttribute("fill", "#f00");
+      path1.setAttribute(
+        "d",
+        "M83.99 10.81C90.08 21.24 86.62 34.66 76.26 40.79L69.05 45.06L74.17 47.38C81.58 50.74 86.52 57.99 86.96 66.17C87.40 74.34 83.27 82.09 76.26 86.24L32.76 111.97C22.41 118.10 9.08 114.61 3.00 104.18C-3.08 93.75 .37 80.33 10.73 74.20L17.94 69.93L12.82 67.61C5.41 64.25 .47 57.00 .03 48.82C-0.40 40.65 3.72 32.90 10.73 28.75L54.23 3.02C64.58 -3.10 77.91 .38 83.99 10.81Z"
+      );
+
+      var path2 = document.createElementNS(svgNS, "path");
+      path2.setAttribute("clip-rule", "evenodd");
+      path2.setAttribute("fill-rule", "evenodd");
+      path2.setAttribute("fill", "white");
+      path2.setAttribute("d", "M33 74L33 41L61 57.5L33 74Z");
+
+      svg.appendChild(path1);
+      svg.appendChild(path2);
+      button.appendChild(svg);
+
+      overlay.appendChild(image);
+      overlay.appendChild(button);
+      wrapper.appendChild(overlay);
+
+      // Al hacer clic en el botón, se reemplaza el overlay por el iframe del Short
+      button.addEventListener("click", function () {
+        if (wrapper.dataset.playing === "1") return;
+        wrapper.dataset.playing = "1";
 
         var aspectBox = document.createElement("div");
         aspectBox.style.position = "relative";
         aspectBox.style.width = "100%";
-        aspectBox.style.paddingBottom = "177.78%"; // 9:16 (16/9 * 100)
+        aspectBox.style.paddingBottom = "177.78%";
 
         var iframe = document.createElement("iframe");
         iframe.src = videoUrl;
@@ -541,8 +608,21 @@
         iframe.style.border = "0";
 
         aspectBox.appendChild(iframe);
-        wrapper.appendChild(aspectBox);
+        wrapper.replaceChild(aspectBox, overlay);
+      });
 
+      return wrapper;
+    }
+
+    function insertVideoBeforePhotos() {
+      var photoBlocks = document.querySelectorAll(".widget-product-grid .product.photo.product-item-photo");
+      photoBlocks.forEach(function (photo) {
+        // Evitar insertar el video más de una vez
+        if (photo.previousElementSibling && photo.previousElementSibling.classList.contains("short-video-wrapper")) {
+          return;
+        }
+
+        var wrapper = createShortsOverlay();
         photo.parentNode.insertBefore(wrapper, photo);
       });
     }
