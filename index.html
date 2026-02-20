@@ -503,9 +503,27 @@
 <script>
   // Comprehensive product grid transformation script
   (function () {
-    var videoId = "8qzyw6sX_sg";
-    var videoUrl = "https://www.youtube.com/embed/" + videoId + "?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1&autoplay=1";
-    var thumbnailUrl = "https://i.ytimg.com/vi/" + videoId + "/sd2.jpg";
+    // Per-product YouTube Shorts URLs (edit these to change the video for each product)
+    var videoUrl1 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoUrl2 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoUrl3 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoUrl4 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoUrl5 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+
+    function getVideoIdFromUrl(url) {
+      if (!url) return "";
+      try {
+        var shortMatch = url.match(/\/shorts\/([^?&/]+)/);
+        if (shortMatch && shortMatch[1]) return shortMatch[1];
+
+        var vParamMatch = url.match(/[?&]v=([^?&/]+)/);
+        if (vParamMatch && vParamMatch[1]) return vParamMatch[1];
+
+        var pathMatch = url.match(/youtu\.be\/([^?&/]+)/);
+        if (pathMatch && pathMatch[1]) return pathMatch[1];
+      } catch (e) {}
+      return "";
+    }
 
     function applyStyles() {
       // Apply all CSS transformations via JavaScript
@@ -726,7 +744,15 @@
       });
     }
 
-    function createShortsOverlay() {
+    function createShortsOverlay(shortUrl) {
+      var videoId = getVideoIdFromUrl(shortUrl);
+      var embedUrl = videoId
+        ? "https://www.youtube.com/embed/" + videoId + "?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1&autoplay=1"
+        : "";
+      var thumbnailUrl = videoId
+        ? "https://i.ytimg.com/vi/" + videoId + "/sd2.jpg"
+        : "";
+
       var wrapper = document.createElement("div");
       wrapper.className = "short-video-wrapper";
       wrapper.style.maxWidth = "100%";
@@ -748,7 +774,9 @@
       image.style.left = "0";
       image.style.width = "100%";
       image.style.height = "100%";
-      image.style.backgroundImage = 'url("' + thumbnailUrl + '")';
+      if (thumbnailUrl) {
+        image.style.backgroundImage = 'url("' + thumbnailUrl + '")';
+      }
       image.style.backgroundSize = "cover";
       image.style.backgroundPosition = "center";
 
@@ -805,7 +833,7 @@
         aspectBox.style.paddingBottom = "177.78%";
 
         var iframe = document.createElement("iframe");
-        iframe.src = videoUrl;
+        iframe.src = embedUrl || "";
         iframe.title = "YouTube Shorts";
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.allowFullscreen = true;
@@ -825,11 +853,14 @@
 
     function insertVideoBeforePhotos() {
       var photoBlocks = document.querySelectorAll(".widget-product-grid .product.photo.product-item-photo");
-      photoBlocks.forEach(function (photo) {
+      var videoMap = [videoUrl1, videoUrl2, videoUrl3, videoUrl4, videoUrl5];
+
+      photoBlocks.forEach(function (photo, index) {
         if (photo.previousElementSibling && photo.previousElementSibling.classList.contains("short-video-wrapper")) {
           return;
         }
-        var wrapper = createShortsOverlay();
+        var urlForThisProduct = videoMap[index] || videoUrl1;
+        var wrapper = createShortsOverlay(urlForThisProduct);
         photo.parentNode.insertBefore(wrapper, photo);
       });
     }
