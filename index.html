@@ -120,6 +120,9 @@
       display: flex;
       flex-direction: column;
       gap: 0.1rem;
+      /* Reserve enough height to accommodate special + old price so all cards align */
+      min-height: 3.4em;
+      justify-content: flex-start;
     }
 
     .widget-product-grid .product-item-inner,
