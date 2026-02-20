@@ -938,6 +938,17 @@
         box.innerHTML = "";
         box.appendChild(specialSpan);
         box.appendChild(oldSpan);
+
+        // If both prices are the same, hide the "old" price but keep its space
+        var specialPriceEl = specialSpan.querySelector(".price");
+        var oldPriceEl = oldSpan.querySelector(".price");
+        if (
+          specialPriceEl &&
+          oldPriceEl &&
+          specialPriceEl.textContent.trim() === oldPriceEl.textContent.trim()
+        ) {
+          oldSpan.style.visibility = "hidden";
+        }
       });
     }
 
