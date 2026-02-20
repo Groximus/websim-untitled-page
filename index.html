@@ -5,9 +5,105 @@
   <title></title>
   <!-- Single-file setup: all CSS/JS must stay in this file; future prompts should NOT create more files -->
   <style>
-    /* Intentionally left blank */
-    .actions-secondary > * {
+    /* Layout reset for product items */
+    .widget-product-grid .product-item,
+    .widget-product-grid .product-item-info,
+    .widget-product-grid .product.photo.product-item-photo,
+    .widget-product-grid .product-item-details,
+    .widget-product-grid .product-item-inner,
+    .widget-product-grid .product.actions.product-item-actions {
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box;
+    }
+
+    /* Make all borders 3px (keep existing styles/colors where present) */
+    .widget-product-grid .product-item * {
+      box-sizing: border-box;
+      border-width: 3px !important;
+    }
+
+    /* Overall mini-card layout */
+    .widget-product-grid .product-item-info {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+    }
+
+    /* Video on top, full width */
+    .widget-product-grid .short-video-wrapper {
+      width: 100%;
+      margin: 0 0 0.25rem 0;
+    }
+
+    /* Image container directly under video */
+    .widget-product-grid .product.photo.product-item-photo {
+      width: 100%;
+    }
+    .widget-product-grid .product-image-container,
+    .widget-product-grid .product-image-wrapper {
+      width: 100% !important;
+    }
+
+    /* Compact product details as a small “menu” under the image */
+    .widget-product-grid .product-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      font-size: 0.85rem;
+    }
+
+    .widget-product-grid .product-item-brand,
+    .widget-product-grid .product-item-name,
+    .widget-product-grid .price-box,
+    .widget-product-grid .product-item-actions,
+    .widget-product-grid .product.actions.product-item-actions {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .widget-product-grid .product-item-name a {
+      display: block;
+      text-decoration: none;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .widget-product-grid .price-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .widget-product-grid .product-item-inner,
+    .widget-product-grid .product-item-actions,
+    .widget-product-grid .product.actions.product-item-actions {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    /* Remove extra padding/margins from buttons/links */
+    .widget-product-grid button,
+    .widget-product-grid a {
+      margin: 0 !important;
+      padding: 0.1rem 0.3rem !important;
+    }
+
+    /* Only show a single image per product: hide extra slides & controls */
+    .widget-product-grid .product-gallery .slick-track .slick-slide:not(:first-child) {
       display: none !important;
+    }
+    .widget-product-grid .product-gallery .slick-arrow,
+    .widget-product-grid .product-gallery .slick-dots {
+      display: none !important;
+    }
+    .widget-product-grid .product-gallery .slick-list,
+    .widget-product-grid .product-gallery .slick-track {
+      overflow: hidden !important;
+      transform: none !important;
     }
   </style>
 </head>
@@ -513,7 +609,7 @@
   // Muestra primero una miniatura con botón de reproducción al estilo YouTube Shorts.
   (function () {
     var videoId = "8qzyw6sX_sg";
-    var videoUrl = "https://www.youtube.com/embed/" + videoId + "?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1&autoplay=1&controls=0&showinfo=0&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0";
+    var videoUrl = "https://www.youtube.com/embed/" + videoId + "?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1&autoplay=1";
     var thumbnailUrl = "https://i.ytimg.com/vi/" + videoId + "/sd2.jpg";
 
     function createShortsOverlay() {
@@ -611,103 +707,7 @@
         iframe.style.border = "0";
 
         aspectBox.appendChild(iframe);
-        
-        // Strategy 1: CSS overlay to hide top controls area
-        var topOverlay = document.createElement("div");
-        topOverlay.style.position = "absolute";
-        topOverlay.style.top = "0";
-        topOverlay.style.left = "0";
-        topOverlay.style.width = "100%";
-        topOverlay.style.height = "50px";
-        topOverlay.style.background = "transparent";
-        topOverlay.style.pointerEvents = "none";
-        topOverlay.style.zIndex = "9999";
-        aspectBox.appendChild(topOverlay);
-        
-        // Strategy 2: Hide play button overlay
-        var centerOverlay = document.createElement("div");
-        centerOverlay.style.position = "absolute";
-        centerOverlay.style.top = "50%";
-        centerOverlay.style.left = "50%";
-        centerOverlay.style.transform = "translate(-50%, -50%)";
-        centerOverlay.style.width = "80px";
-        centerOverlay.style.height = "80px";
-        centerOverlay.style.background = "transparent";
-        centerOverlay.style.pointerEvents = "none";
-        centerOverlay.style.zIndex = "9999";
-        aspectBox.appendChild(centerOverlay);
-        
         wrapper.replaceChild(aspectBox, overlay);
-        
-        // Strategy 3: Try to inject style via postMessage
-        setTimeout(function() {
-          try {
-            iframe.contentWindow.postMessage({
-              type: 'hideControls',
-              selector: '.ytp-chrome-top, .ytp-title, .ytp-large-play-button'
-            }, '*');
-          } catch(e) {}
-        }, 500);
-        
-        // Strategy 4: Multiple mutation observers with different strategies
-        var observer = new MutationObserver(function() {
-          try {
-            var doc = iframe.contentDocument || iframe.contentWindow.document;
-            if (doc) {
-              var style = doc.createElement('style');
-              style.textContent = `
-                .ytp-chrome-top, 
-                .ytp-title, 
-                .ytp-title-text,
-                .ytp-show-cards-title,
-                .ytp-large-play-button,
-                .ytp-button,
-                .ytp-large-play-button-red-bg,
-                .ytp-shorts-mode,
-                [class*="ytp-chrome"],
-                [class*="ytp-title"],
-                [class*="ytp-play-button"] {
-                  display: none !important;
-                  visibility: hidden !important;
-                  opacity: 0 !important;
-                  pointer-events: none !important;
-                }
-              `;
-              doc.head.appendChild(style);
-            }
-          } catch(e) {}
-        });
-        observer.observe(wrapper, { childList: true, subtree: true });
-        
-        // Strategy 5: Continuous attempts with different timings
-        var attempts = 0;
-        var attemptInterval = setInterval(function() {
-          attempts++;
-          if (attempts > 100) {
-            clearInterval(attemptInterval);
-            return;
-          }
-          try {
-            var doc = iframe.contentDocument || iframe.contentWindow.document;
-            if (doc && doc.body) {
-              var elements = doc.querySelectorAll('*');
-              elements.forEach(function(el) {
-                var classes = el.className || '';
-                if (typeof classes === 'string' && (
-                  classes.includes('ytp-chrome') ||
-                  classes.includes('ytp-title') ||
-                  classes.includes('ytp-play-button') ||
-                  classes.includes('ytp-button')
-                )) {
-                  el.style.setProperty('display', 'none', 'important');
-                  el.style.setProperty('visibility', 'hidden', 'important');
-                  el.style.setProperty('opacity', '0', 'important');
-                  el.remove();
-                }
-              });
-            }
-          } catch(e) {}
-        }, 50);
       });
 
       return wrapper;
@@ -725,84 +725,6 @@
         photo.parentNode.insertBefore(wrapper, photo);
       });
     }
-
-    function removeYouTubeTitleText() {
-      var iframes = document.querySelectorAll("iframe");
-      iframes.forEach(function (iframe) {
-        if (!iframe.src || iframe.src.indexOf("youtube.com") === -1) return;
-        
-        // Method 1: Direct access attempt
-        try {
-          var doc = iframe.contentDocument || iframe.contentWindow.document;
-          if (!doc) return;
-          var titles = doc.querySelectorAll(
-            "[class*='ytp-title'], [class*='ytp-chrome-top'], [class*='ytp-show-cards-title'], [class*='ytp-large-play-button'], [class*='ytp-button'], [class*='ytp-large-play-button-red-bg'], [class*='ytp-shorts-mode']"
-          );
-          titles.forEach(function (node) {
-            if (node && node.style) {
-              node.style.setProperty("display", "none", "important");
-              node.style.setProperty("visibility", "hidden", "important");
-              node.style.setProperty("opacity", "0", "important");
-              node.remove();
-            }
-          });
-          
-          // Method 2: Inject global style
-          var style = doc.querySelector('#hide-yt-controls');
-          if (!style) {
-            style = doc.createElement('style');
-            style.id = 'hide-yt-controls';
-            style.textContent = `
-              * [class*="ytp-chrome"],
-              * [class*="ytp-title"],
-              * [class*="ytp-play"],
-              * [class*="ytp-button"] {
-                display: none !important;
-                visibility: hidden !important;
-                opacity: 0 !important;
-              }
-            `;
-            doc.head.appendChild(style);
-          }
-        } catch (e) {
-          // Method 3: Try postMessage
-          try {
-            iframe.contentWindow.postMessage({ hideYouTubeControls: true }, '*');
-          } catch(e2) {}
-        }
-        
-        // Method 4: Add covering div over iframe
-        if (!iframe.dataset.overlayAdded) {
-          iframe.dataset.overlayAdded = 'true';
-          var cover = document.createElement('div');
-          cover.style.position = 'absolute';
-          cover.style.top = '0';
-          cover.style.left = '0';
-          cover.style.width = '100%';
-          cover.style.height = '15%';
-          cover.style.background = 'transparent';
-          cover.style.pointerEvents = 'none';
-          cover.style.zIndex = '10000';
-          var parent = iframe.parentElement;
-          if (parent.style.position !== 'relative' && parent.style.position !== 'absolute') {
-            parent.style.position = 'relative';
-          }
-          parent.appendChild(cover);
-        }
-      });
-    }
-
-    function hideActionsSecondaryElements() {
-      var nodes = document.querySelectorAll(".actions-secondary > *");
-      nodes.forEach(function (el) {
-        if (el && el.style) {
-          el.style.setProperty("display", "none", "important");
-        }
-      });
-    }
-
-    setInterval(removeYouTubeTitleText, 100);
-    setInterval(hideActionsSecondaryElements, 200);
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", insertVideoBeforePhotos);
