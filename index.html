@@ -123,12 +123,16 @@
     }
 
     .widget-product-grid .product-item-inner,
-    .widget-product-grid .product-item-actions,
-    .widget-product-grid .product.actions.product-item-actions {
+    .widget-product-grid .product-item-actions {
       display: flex;
       flex-direction: row;
       justify-content: space-between;
       gap: 0.25rem;
+    }
+
+    /* Hide secondary product actions blocks */
+    .widget-product-grid .product.actions.product-item-actions {
+      display: none !important;
     }
 
     /* Remove extra padding/margins from buttons/links */
