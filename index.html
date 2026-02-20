@@ -70,7 +70,6 @@
     .widget-product-grid .product-image-wrapper {
       width: 100% !important;
       max-width: 100% !important;
-      padding-bottom: 0 !important;
     }
     .widget-product-grid .product-image-wrapper {
       display: block;
@@ -803,6 +802,34 @@
       document.addEventListener("DOMContentLoaded", insertVideoBeforePhotos);
     } else {
       insertVideoBeforePhotos();
+    }
+  })();
+</script>
+<script>
+  // Reemplaza los carruseles de producto por una sola imagen (la primera del carrusel)
+  (function () {
+    function simplifyGalleries() {
+      var galleries = document.querySelectorAll(".widget-product-grid .product.photo.product-item-photo .product-gallery");
+      galleries.forEach(function (gallery) {
+        var firstAnchor = gallery.querySelector(".product-gallery-item .product-item-photo");
+        if (!firstAnchor) return;
+
+        var photoContainer = gallery.closest(".product.photo.product-item-photo");
+        if (!photoContainer) return;
+
+        var clonedAnchor = firstAnchor.cloneNode(true);
+        // Asegurar que sea focusable
+        clonedAnchor.tabIndex = 0;
+
+        gallery.parentNode.insertBefore(clonedAnchor, gallery);
+        gallery.remove();
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", simplifyGalleries);
+    } else {
+      simplifyGalleries();
     }
   })();
 </script>
