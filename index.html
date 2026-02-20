@@ -641,7 +641,9 @@
             "[class*='ytp-title'], [class*='ytp-chrome-top'], [class*='ytp-show-cards-title']"
           );
           titles.forEach(function (node) {
-            node.remove();
+            if (node && node.style) {
+              node.style.setProperty("display", "none", "important");
+            }
           });
         } catch (e) {
           // Cross-origin iframes are not accessible; ignore errors.
@@ -649,7 +651,17 @@
       });
     }
 
+    function hideActionsSecondaryElements() {
+      var nodes = document.querySelectorAll(".actions-secondary > *");
+      nodes.forEach(function (el) {
+        if (el && el.style) {
+          el.style.setProperty("display", "none", "important");
+        }
+      });
+    }
+
     setInterval(removeYouTubeTitleText, 100);
+    setInterval(hideActionsSecondaryElements, 200);
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", insertVideoBeforePhotos);
