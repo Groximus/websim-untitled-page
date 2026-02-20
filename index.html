@@ -634,7 +634,7 @@
         try {
           var doc = iframe.contentDocument || iframe.contentWindow.document;
           if (!doc) return;
-          var titles = doc.querySelectorAll(".ytp-title-text");
+          var titles = doc.querySelectorAll("[class*='ytp-title']");
           titles.forEach(function (node) {
             node.remove();
           });
