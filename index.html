@@ -26,8 +26,6 @@
     /* Overall mini-card layout */
     .widget-product-grid .product-item-info {
       display: grid;
-      width: 100%;
-      box-sizing: border-box;
       grid-template-columns: minmax(80px, 110px) minmax(0, 1fr);
       grid-template-rows: auto auto auto;
       grid-template-areas:
@@ -37,7 +35,6 @@
       column-gap: 0.5rem;
       row-gap: 0.35rem;
       align-items: start;
-      justify-items: stretch;
     }
 
     /* Video on top, full width */
@@ -51,23 +48,19 @@
     .widget-product-grid .product.photo.product-item-photo {
       grid-area: image;
       width: 100%;
-      max-width: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto;
     }
     .widget-product-grid .product-image-container,
     .widget-product-grid .product-image-wrapper {
       width: 100% !important;
-      max-width: 110px;
-      margin: 0 auto;
     }
     .widget-product-grid .product-image-wrapper {
       display: block;
     }
     .widget-product-grid .product-image-photo {
-      max-width: 100%;
+      max-width: 80%;
       max-height: 70px;
       width: auto;
       height: auto;
@@ -83,8 +76,6 @@
       flex-direction: column;
       gap: 0.1rem;
       font-size: 0.8rem;
-      width: 100%;
-      box-sizing: border-box;
     }
 
     .widget-product-grid .product-item-brand,
@@ -166,9 +157,6 @@
       border-radius: 14px;
       overflow: hidden;
       background: #ffffff;
-      max-width: 260px;
-      margin: 0 auto;
-      box-sizing: border-box;
     }
     .widget-product-grid .product-item-info {
       padding: 0.6rem;
