@@ -545,12 +545,14 @@
 
           if (isMobile) {
             // Carousel sizing: two items visible, no wrapping
-            item.style.flex = "0 0 calc(50% - 0.75rem)";
-            item.style.maxWidth = "calc(50% - 0.75rem)";
+            item.style.flex = "0 0 48%";
+            item.style.maxWidth = "48%";
+            item.style.scrollSnapAlign = "start";
           } else {
-            // Let desktop keep original grid behavior
+            // Let desktop keep original grid behavior for columns
             item.style.flex = "";
             item.style.maxWidth = "";
+            item.style.scrollSnapAlign = "";
           }
         });
 
@@ -558,10 +560,11 @@
         var itemsContainer = grid.querySelector(".product-items");
         if (itemsContainer) {
           if (isMobile) {
+            // Force a horizontal flex row so cards sit side by side and scroll
             itemsContainer.style.display = "flex";
             itemsContainer.style.flexWrap = "nowrap";
             itemsContainer.style.justifyContent = "flex-start";
-            itemsContainer.style.gap = "1rem";
+            itemsContainer.style.gap = "0.75rem";
             itemsContainer.style.overflowX = "auto";
             itemsContainer.style.overflowY = "hidden";
             itemsContainer.style.webkitOverflowScrolling = "touch";
