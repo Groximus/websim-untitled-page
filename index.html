@@ -942,28 +942,49 @@
 
     function initMobileCarousel() {
       // Only apply on mobile (viewport width <= 768px)
-      if (window.innerWidth > 768) return;
+      if (window.innerWidth > 768) {
+        // Reset styles on desktop
+        var itemsContainer = document.querySelector(".widget-product-grid .product-items");
+        if (itemsContainer) {
+          itemsContainer.style.cssText = "";
+          var items = itemsContainer.querySelectorAll(".product-item");
+          items.forEach(function(item) {
+            item.style.minWidth = "";
+            item.style.maxWidth = "";
+            item.style.scrollSnapAlign = "";
+            item.style.flex = "";
+          });
+        }
+        return;
+      }
       
       var itemsContainer = document.querySelector(".widget-product-grid .product-items");
       if (!itemsContainer) return;
       
-      // Make container scrollable
-      itemsContainer.style.display = "flex";
-      itemsContainer.style.flexWrap = "nowrap";
-      itemsContainer.style.overflowX = "auto";
-      itemsContainer.style.scrollSnapType = "x mandatory";
-      itemsContainer.style.webkitOverflowScrolling = "touch";
-      itemsContainer.style.scrollBehavior = "smooth";
-      itemsContainer.style.gap = "1rem";
-      itemsContainer.style.padding = "0 1rem";
+      // Make container scrollable with !important-like specificity via cssText
+      itemsContainer.style.cssText = 
+        "display: flex !important;" +
+        "flex-wrap: nowrap !important;" +
+        "overflow-x: auto !important;" +
+        "overflow-y: hidden !important;" +
+        "scroll-snap-type: x mandatory !important;" +
+        "-webkit-overflow-scrolling: touch !important;" +
+        "scroll-behavior: smooth !important;" +
+        "gap: 1rem !important;" +
+        "padding: 0 1rem !important;" +
+        "width: 100% !important;" +
+        "max-width: 100vw !important;";
       
       // Style items to show 2 at a time
       var items = itemsContainer.querySelectorAll(".product-item");
       items.forEach(function(item) {
-        item.style.minWidth = "calc(50% - 0.5rem)";
-        item.style.maxWidth = "calc(50% - 0.5rem)";
-        item.style.scrollSnapAlign = "start";
-        item.style.flex = "0 0 auto";
+        item.style.cssText = 
+          "min-width: calc(50% - 0.5rem) !important;" +
+          "max-width: calc(50% - 0.5rem) !important;" +
+          "width: calc(50% - 0.5rem) !important;" +
+          "scroll-snap-align: start !important;" +
+          "flex: 0 0 auto !important;" +
+          "flex-shrink: 0 !important;";
       });
       
       // Add drag scrolling with momentum
@@ -1050,9 +1071,13 @@
       init();
     }
     
-    // Re-init carousel on resize
+    // Re-init carousel on resize with debounce
+    var resizeTimer;
     window.addEventListener("resize", function() {
-      initMobileCarousel();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        initMobileCarousel();
+      }, 250);
     });
   })();
 </script>
