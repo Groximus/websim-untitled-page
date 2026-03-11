@@ -537,20 +537,77 @@
           item.style.padding = "0";
           item.style.boxSizing = "border-box";
           item.style.overflow = "hidden";
-          item.style.maxWidth = "100%";
-          item.style.display = "flex";
-          item.style.flexDirection = "column";
           item.style.borderRadius = "14px";
           item.style.background = "#ffffff";
+          item.style.display = "flex";
+          item.style.flexDirection = "column";
+          // Carousel sizing: two items visible, no wrapping
+          item.style.flex = "0 0 calc(50% - 0.75rem)";
+          item.style.maxWidth = "calc(50% - 0.75rem)";
         });
 
-        // Style product items container
+        // Style product items container as horizontal carousel
         var itemsContainer = grid.querySelector(".product-items");
         if (itemsContainer) {
           itemsContainer.style.display = "flex";
-          itemsContainer.style.justifyContent = "center";
-          itemsContainer.style.flexWrap = "wrap";
+          itemsContainer.style.flexWrap = "nowrap";
+          itemsContainer.style.justifyContent = "flex-start";
           itemsContainer.style.gap = "1rem";
+          itemsContainer.style.overflowX = "auto";
+          itemsContainer.style.overflowY = "hidden";
+          itemsContainer.style.webkitOverflowScrolling = "touch";
+          itemsContainer.style.scrollBehavior = "smooth";
+          itemsContainer.style.padding = "0 0.5rem 0.5rem 0.5rem";
+          itemsContainer.style.margin = "0";
+          itemsContainer.style.scrollSnapType = "x mandatory";
+
+          // Enable mouse/touch drag scrolling
+          var isDown = false;
+          var startX = 0;
+          var scrollLeft = 0;
+
+          itemsContainer.addEventListener("mousedown", function(e) {
+            isDown = true;
+            itemsContainer.classList.add("is-dragging");
+            startX = e.pageX - itemsContainer.offsetLeft;
+            scrollLeft = itemsContainer.scrollLeft;
+          });
+
+          itemsContainer.addEventListener("mouseleave", function() {
+            isDown = false;
+            itemsContainer.classList.remove("is-dragging");
+          });
+
+          itemsContainer.addEventListener("mouseup", function() {
+            isDown = false;
+            itemsContainer.classList.remove("is-dragging");
+          });
+
+          itemsContainer.addEventListener("mousemove", function(e) {
+            if (!isDown) return;
+            e.preventDefault();
+            var x = e.pageX - itemsContainer.offsetLeft;
+            var walk = (x - startX) * 1.2;
+            itemsContainer.scrollLeft = scrollLeft - walk;
+          });
+
+          itemsContainer.addEventListener("touchstart", function(e) {
+            if (!e.touches || !e.touches.length) return;
+            isDown = true;
+            startX = e.touches[0].pageX - itemsContainer.offsetLeft;
+            scrollLeft = itemsContainer.scrollLeft;
+          }, { passive: true });
+
+          itemsContainer.addEventListener("touchend", function() {
+            isDown = false;
+          });
+
+          itemsContainer.addEventListener("touchmove", function(e) {
+            if (!isDown || !e.touches || !e.touches.length) return;
+            var x = e.touches[0].pageX - itemsContainer.offsetLeft;
+            var walk = (x - startX) * 1.2;
+            itemsContainer.scrollLeft = scrollLeft - walk;
+          }, { passive: true });
         }
 
         // Style product-item-info with grid layout
@@ -940,129 +997,11 @@
       });
     }
 
-    function initMobileCarousel() {
-      // Only apply on mobile (viewport width <= 768px)
-      if (window.innerWidth > 768) {
-        // Reset styles on desktop
-        var itemsContainer = document.querySelector(".widget-product-grid .product-items");
-        if (itemsContainer) {
-          itemsContainer.style.cssText = "";
-          var items = itemsContainer.querySelectorAll(".product-item");
-          items.forEach(function(item) {
-            item.style.minWidth = "";
-            item.style.maxWidth = "";
-            item.style.scrollSnapAlign = "";
-            item.style.flex = "";
-          });
-        }
-        return;
-      }
-      
-      var itemsContainer = document.querySelector(".widget-product-grid .product-items");
-      if (!itemsContainer) return;
-      
-      // Make container scrollable with !important-like specificity via cssText
-      itemsContainer.style.cssText = 
-        "display: flex !important;" +
-        "flex-wrap: nowrap !important;" +
-        "overflow-x: auto !important;" +
-        "overflow-y: hidden !important;" +
-        "scroll-snap-type: x mandatory !important;" +
-        "-webkit-overflow-scrolling: touch !important;" +
-        "scroll-behavior: smooth !important;" +
-        "gap: 1rem !important;" +
-        "padding: 0 1rem !important;" +
-        "width: 100% !important;" +
-        "max-width: 100vw !important;";
-      
-      // Style items to show 2 at a time
-      var items = itemsContainer.querySelectorAll(".product-item");
-      items.forEach(function(item) {
-        item.style.cssText = 
-          "min-width: calc(50% - 0.5rem) !important;" +
-          "max-width: calc(50% - 0.5rem) !important;" +
-          "width: calc(50% - 0.5rem) !important;" +
-          "scroll-snap-align: start !important;" +
-          "flex: 0 0 auto !important;" +
-          "flex-shrink: 0 !important;";
-      });
-      
-      // Add drag scrolling with momentum
-      var isDown = false;
-      var startX;
-      var scrollLeft;
-      var velocity = 0;
-      var momentumID;
-      
-      itemsContainer.addEventListener("mousedown", function(e) {
-        isDown = true;
-        startX = e.pageX - itemsContainer.offsetLeft;
-        scrollLeft = itemsContainer.scrollLeft;
-        cancelMomentum();
-      });
-      
-      itemsContainer.addEventListener("touchstart", function(e) {
-        isDown = true;
-        startX = e.touches[0].pageX - itemsContainer.offsetLeft;
-        scrollLeft = itemsContainer.scrollLeft;
-        cancelMomentum();
-      });
-      
-      itemsContainer.addEventListener("mouseleave", function() {
-        isDown = false;
-      });
-      
-      itemsContainer.addEventListener("mouseup", function() {
-        isDown = false;
-        beginMomentum();
-      });
-      
-      itemsContainer.addEventListener("touchend", function() {
-        isDown = false;
-        beginMomentum();
-      });
-      
-      itemsContainer.addEventListener("mousemove", function(e) {
-        if (!isDown) return;
-        e.preventDefault();
-        var x = e.pageX - itemsContainer.offsetLeft;
-        var walk = (x - startX) * 2;
-        velocity = itemsContainer.scrollLeft - (scrollLeft - walk);
-        itemsContainer.scrollLeft = scrollLeft - walk;
-      });
-      
-      itemsContainer.addEventListener("touchmove", function(e) {
-        if (!isDown) return;
-        var x = e.touches[0].pageX - itemsContainer.offsetLeft;
-        var walk = (x - startX) * 2;
-        velocity = itemsContainer.scrollLeft - (scrollLeft - walk);
-        itemsContainer.scrollLeft = scrollLeft - walk;
-      });
-      
-      function beginMomentum() {
-        cancelMomentum();
-        momentumID = requestAnimationFrame(momentumLoop);
-      }
-      
-      function cancelMomentum() {
-        if (momentumID) cancelAnimationFrame(momentumID);
-      }
-      
-      function momentumLoop() {
-        itemsContainer.scrollLeft -= velocity;
-        velocity *= 0.95;
-        if (Math.abs(velocity) > 0.5) {
-          momentumID = requestAnimationFrame(momentumLoop);
-        }
-      }
-    }
-
     function init() {
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
       applyStyles();
-      initMobileCarousel();
     }
 
     if (document.readyState === "loading") {
@@ -1070,15 +1009,6 @@
     } else {
       init();
     }
-    
-    // Re-init carousel on resize with debounce
-    var resizeTimer;
-    window.addEventListener("resize", function() {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function() {
-        initMobileCarousel();
-      }, 250);
-    });
   })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
