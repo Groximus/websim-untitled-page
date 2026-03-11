@@ -510,16 +510,6 @@
     var videoUrl4 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
     var videoUrl5 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
 
-    function injectResponsiveStyles() {
-      var style = document.createElement("style");
-      style.textContent =
-        "@media (max-width: 768px) {" +
-        ".widget-product-grid .product-items{display:flex;flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;}" +
-        ".widget-product-grid .product-item{flex:0 0 50%;scroll-snap-align:start;}" +
-        "}";
-      document.head.appendChild(style);
-    }
-
     function getVideoIdFromUrl(url) {
       if (!url) return "";
       try {
@@ -950,12 +940,108 @@
       });
     }
 
+    function initMobileCarousel() {
+      // Only apply on mobile (viewport width <= 768px)
+      if (window.innerWidth > 768) return;
+      
+      var itemsContainer = document.querySelector(".widget-product-grid .product-items");
+      if (!itemsContainer) return;
+      
+      // Make container scrollable
+      itemsContainer.style.display = "flex";
+      itemsContainer.style.flexWrap = "nowrap";
+      itemsContainer.style.overflowX = "auto";
+      itemsContainer.style.scrollSnapType = "x mandatory";
+      itemsContainer.style.webkitOverflowScrolling = "touch";
+      itemsContainer.style.scrollBehavior = "smooth";
+      itemsContainer.style.gap = "1rem";
+      itemsContainer.style.padding = "0 1rem";
+      
+      // Style items to show 2 at a time
+      var items = itemsContainer.querySelectorAll(".product-item");
+      items.forEach(function(item) {
+        item.style.minWidth = "calc(50% - 0.5rem)";
+        item.style.maxWidth = "calc(50% - 0.5rem)";
+        item.style.scrollSnapAlign = "start";
+        item.style.flex = "0 0 auto";
+      });
+      
+      // Add drag scrolling with momentum
+      var isDown = false;
+      var startX;
+      var scrollLeft;
+      var velocity = 0;
+      var momentumID;
+      
+      itemsContainer.addEventListener("mousedown", function(e) {
+        isDown = true;
+        startX = e.pageX - itemsContainer.offsetLeft;
+        scrollLeft = itemsContainer.scrollLeft;
+        cancelMomentum();
+      });
+      
+      itemsContainer.addEventListener("touchstart", function(e) {
+        isDown = true;
+        startX = e.touches[0].pageX - itemsContainer.offsetLeft;
+        scrollLeft = itemsContainer.scrollLeft;
+        cancelMomentum();
+      });
+      
+      itemsContainer.addEventListener("mouseleave", function() {
+        isDown = false;
+      });
+      
+      itemsContainer.addEventListener("mouseup", function() {
+        isDown = false;
+        beginMomentum();
+      });
+      
+      itemsContainer.addEventListener("touchend", function() {
+        isDown = false;
+        beginMomentum();
+      });
+      
+      itemsContainer.addEventListener("mousemove", function(e) {
+        if (!isDown) return;
+        e.preventDefault();
+        var x = e.pageX - itemsContainer.offsetLeft;
+        var walk = (x - startX) * 2;
+        velocity = itemsContainer.scrollLeft - (scrollLeft - walk);
+        itemsContainer.scrollLeft = scrollLeft - walk;
+      });
+      
+      itemsContainer.addEventListener("touchmove", function(e) {
+        if (!isDown) return;
+        var x = e.touches[0].pageX - itemsContainer.offsetLeft;
+        var walk = (x - startX) * 2;
+        velocity = itemsContainer.scrollLeft - (scrollLeft - walk);
+        itemsContainer.scrollLeft = scrollLeft - walk;
+      });
+      
+      function beginMomentum() {
+        cancelMomentum();
+        momentumID = requestAnimationFrame(momentumLoop);
+      }
+      
+      function cancelMomentum() {
+        if (momentumID) cancelAnimationFrame(momentumID);
+      }
+      
+      function momentumLoop() {
+        itemsContainer.scrollLeft -= velocity;
+        velocity *= 0.95;
+        if (Math.abs(velocity) > 0.5) {
+          momentumID = requestAnimationFrame(momentumLoop);
+        }
+      }
+    }
+
     function init() {
-      injectResponsiveStyles();
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
       applyStyles();
+      initMobileCarousel();
     }
 
     if (document.readyState === "loading") {
@@ -963,6 +1049,11 @@
     } else {
       init();
     }
+    
+    // Re-init carousel on resize
+    window.addEventListener("resize", function() {
+      initMobileCarousel();
+    });
   })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
