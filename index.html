@@ -510,6 +510,16 @@
     var videoUrl4 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
     var videoUrl5 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
 
+    function injectResponsiveStyles() {
+      var style = document.createElement("style");
+      style.textContent =
+        "@media (max-width: 768px) {" +
+        ".widget-product-grid .product-items{display:flex;flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;}" +
+        ".widget-product-grid .product-item{flex:0 0 50%;scroll-snap-align:start;}" +
+        "}";
+      document.head.appendChild(style);
+    }
+
     function getVideoIdFromUrl(url) {
       if (!url) return "";
       try {
@@ -528,7 +538,6 @@
     function applyStyles() {
       // Apply all CSS transformations via JavaScript
       var gridContainers = document.querySelectorAll(".widget-product-grid");
-      var isMobile = window.matchMedia("(max-width: 768px)").matches;
       
       gridContainers.forEach(function(grid) {
         // Style product items
@@ -543,41 +552,15 @@
           item.style.flexDirection = "column";
           item.style.borderRadius = "14px";
           item.style.background = "#ffffff";
-
-          if (isMobile) {
-            // Two cards visible on mobile: each card takes 50% width
-            item.style.flex = "0 0 50%";
-            item.style.scrollSnapAlign = "start";
-          } else {
-            item.style.flex = "";
-            item.style.scrollSnapAlign = "";
-          }
         });
 
         // Style product items container
         var itemsContainer = grid.querySelector(".product-items");
         if (itemsContainer) {
           itemsContainer.style.display = "flex";
+          itemsContainer.style.justifyContent = "center";
+          itemsContainer.style.flexWrap = "wrap";
           itemsContainer.style.gap = "1rem";
-
-          if (isMobile) {
-            // Horizontal swipeable row on mobile
-            itemsContainer.style.flexWrap = "nowrap";
-            itemsContainer.style.justifyContent = "flex-start";
-            itemsContainer.style.overflowX = "auto";
-            itemsContainer.style.overflowY = "hidden";
-            itemsContainer.style.webkitOverflowScrolling = "touch";
-            itemsContainer.style.scrollSnapType = "x mandatory";
-            itemsContainer.style.paddingBottom = "0.25rem";
-          } else {
-            itemsContainer.style.flexWrap = "wrap";
-            itemsContainer.style.justifyContent = "center";
-            itemsContainer.style.overflowX = "";
-            itemsContainer.style.overflowY = "";
-            itemsContainer.style.webkitOverflowScrolling = "";
-            itemsContainer.style.scrollSnapType = "";
-            itemsContainer.style.paddingBottom = "";
-          }
         }
 
         // Style product-item-info with grid layout
@@ -968,6 +951,7 @@
     }
 
     function init() {
+      injectResponsiveStyles();
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
