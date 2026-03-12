@@ -525,173 +525,37 @@
       return "";
     }
 
-    // Inject a strong mobile-only CSS block with !important to force carousel behavior
-    function ensureMobileCarouselCSS() {
-      if (document.getElementById("mobile-carousel-style")) return;
-
-      var style = document.createElement("style");
-      style.id = "mobile-carousel-style";
-      style.textContent = `
-        @media (max-width: 768px) {
-          .widget-product-grid.mobile-carousel-active .product-items {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            overflow-x: auto !important;
-            overflow-y: hidden !important;
-            -webkit-overflow-scrolling: touch !important;
-            scroll-behavior: smooth !important;
-            gap: 0.75rem !important;
-            padding: 0 0.5rem 0.5rem 0.5rem !important;
-            margin: 0 !important;
-            scroll-snap-type: x mandatory !important;
-          }
-          .widget-product-grid.mobile-carousel-active .product-items::-webkit-scrollbar {
-            display: none !important;
-          }
-          .widget-product-grid.mobile-carousel-active .product-item {
-            flex: 0 0 48% !important;
-            max-width: 48% !important;
-            scroll-snap-align: start !important;
-            box-sizing: border-box !important;
-          }
-        }
-      `;
-      document.head.appendChild(style);
-    }
-
     function applyStyles() {
       // Apply all CSS transformations via JavaScript
       var gridContainers = document.querySelectorAll(".widget-product-grid");
-      var isMobile = window.innerWidth <= 768;
-
-      if (isMobile) {
-        ensureMobileCarouselCSS();
-      }
-
-      gridContainers.forEach(function (grid) {
-        // Toggle helper class so CSS with !important can take over on mobile
-        if (isMobile) {
-          grid.classList.add("mobile-carousel-active");
-        } else {
-          grid.classList.remove("mobile-carousel-active");
-        }
-
+      
+      gridContainers.forEach(function(grid) {
         // Style product items
         var items = grid.querySelectorAll(".product-item");
-        items.forEach(function (item) {
+        items.forEach(function(item) {
           item.style.margin = "0";
           item.style.padding = "0";
           item.style.boxSizing = "border-box";
           item.style.overflow = "hidden";
-          item.style.borderRadius = "14px";
-          item.style.background = "#ffffff";
+          item.style.maxWidth = "100%";
           item.style.display = "flex";
           item.style.flexDirection = "column";
-
-          if (isMobile) {
-            // Carousel sizing: two items visible, no wrapping
-            item.style.flex = "0 0 48%";
-            item.style.maxWidth = "48%";
-            item.style.scrollSnapAlign = "start";
-          } else {
-            // Let desktop keep original grid behavior for columns
-            item.style.flex = "";
-            item.style.maxWidth = "";
-            item.style.scrollSnapAlign = "";
-          }
+          item.style.borderRadius = "14px";
+          item.style.background = "#ffffff";
         });
 
-        // Style product items container as horizontal carousel (mobile only)
+        // Style product items container
         var itemsContainer = grid.querySelector(".product-items");
         if (itemsContainer) {
-          if (isMobile) {
-            // Force a horizontal flex row so cards sit side by side and scroll
-            itemsContainer.style.display = "flex";
-            itemsContainer.style.flexWrap = "nowrap";
-            itemsContainer.style.justifyContent = "flex-start";
-            itemsContainer.style.gap = "0.75rem";
-            itemsContainer.style.overflowX = "auto";
-            itemsContainer.style.overflowY = "hidden";
-            itemsContainer.style.webkitOverflowScrolling = "touch";
-            itemsContainer.style.scrollBehavior = "smooth";
-            itemsContainer.style.padding = "0 0.5rem 0.5rem 0.5rem";
-            itemsContainer.style.margin = "0";
-            itemsContainer.style.scrollSnapType = "x mandatory";
-          } else {
-            // Restore default desktop layout
-            itemsContainer.style.display = "";
-            itemsContainer.style.flexWrap = "";
-            itemsContainer.style.justifyContent = "";
-            itemsContainer.style.gap = "";
-            itemsContainer.style.overflowX = "";
-            itemsContainer.style.overflowY = "";
-            itemsContainer.style.webkitOverflowScrolling = "";
-            itemsContainer.style.scrollBehavior = "";
-            itemsContainer.style.padding = "";
-            itemsContainer.style.margin = "";
-            itemsContainer.style.scrollSnapType = "";
-          }
-
-          // Enable mouse/touch drag scrolling (safe on both, only effective when overflowX is set)
-          var isDown = false;
-          var startX = 0;
-          var scrollLeft = 0;
-
-          itemsContainer.addEventListener("mousedown", function (e) {
-            isDown = true;
-            itemsContainer.classList.add("is-dragging");
-            startX = e.pageX - itemsContainer.offsetLeft;
-            scrollLeft = itemsContainer.scrollLeft;
-          });
-
-          itemsContainer.addEventListener("mouseleave", function () {
-            isDown = false;
-            itemsContainer.classList.remove("is-dragging");
-          });
-
-          itemsContainer.addEventListener("mouseup", function () {
-            isDown = false;
-            itemsContainer.classList.remove("is-dragging");
-          });
-
-          itemsContainer.addEventListener("mousemove", function (e) {
-            if (!isDown) return;
-            e.preventDefault();
-            var x = e.pageX - itemsContainer.offsetLeft;
-            var walk = (x - startX) * 1.2;
-            itemsContainer.scrollLeft = scrollLeft - walk;
-          });
-
-          itemsContainer.addEventListener(
-            "touchstart",
-            function (e) {
-              if (!e.touches || !e.touches.length) return;
-              isDown = true;
-              startX = e.touches[0].pageX - itemsContainer.offsetLeft;
-              scrollLeft = itemsContainer.scrollLeft;
-            },
-            { passive: true }
-          );
-
-          itemsContainer.addEventListener("touchend", function () {
-            isDown = false;
-          });
-
-          itemsContainer.addEventListener(
-            "touchmove",
-            function (e) {
-              if (!isDown || !e.touches || !e.touches.length) return;
-              var x = e.touches[0].pageX - itemsContainer.offsetLeft;
-              var walk = (x - startX) * 1.2;
-              itemsContainer.scrollLeft = scrollLeft - walk;
-            },
-            { passive: true }
-          );
+          itemsContainer.style.display = "flex";
+          itemsContainer.style.justifyContent = "center";
+          itemsContainer.style.flexWrap = "wrap";
+          itemsContainer.style.gap = "1rem";
         }
 
         // Style product-item-info with grid layout
         var infos = grid.querySelectorAll(".product-item-info");
-        infos.forEach(function (info) {
+        infos.forEach(function(info) {
           info.style.margin = "0";
           info.style.padding = "0.6rem";
           info.style.boxSizing = "border-box";
@@ -709,7 +573,7 @@
 
         // Style video wrappers
         var videos = grid.querySelectorAll(".short-video-wrapper");
-        videos.forEach(function (v) {
+        videos.forEach(function(v) {
           v.style.gridArea = "video";
           v.style.width = "100%";
           v.style.margin = "0";
@@ -717,7 +581,7 @@
 
         // Style photo containers
         var photos = grid.querySelectorAll(".product.photo.product-item-photo");
-        photos.forEach(function (photo) {
+        photos.forEach(function(photo) {
           photo.style.gridArea = "image";
           photo.style.width = "100%";
           photo.style.maxWidth = "100%";
@@ -729,19 +593,19 @@
 
         // Style image containers and wrappers
         var imgContainers = grid.querySelectorAll(".product-image-container, .product-image-wrapper");
-        imgContainers.forEach(function (c) {
+        imgContainers.forEach(function(c) {
           c.style.width = "100%";
           c.style.maxWidth = "100%";
         });
 
         var imgWrappers = grid.querySelectorAll(".product-image-wrapper");
-        imgWrappers.forEach(function (w) {
+        imgWrappers.forEach(function(w) {
           w.style.display = "block";
           w.style.overflow = "hidden";
         });
 
         var imgPhotos = grid.querySelectorAll(".product-image-photo");
-        imgPhotos.forEach(function (img) {
+        imgPhotos.forEach(function(img) {
           img.style.width = "100%";
           img.style.maxWidth = "100%";
           img.style.height = "80px";
@@ -750,7 +614,7 @@
 
         // Style product details
         var details = grid.querySelectorAll(".product-item-details");
-        details.forEach(function (d) {
+        details.forEach(function(d) {
           d.style.gridArea = "info";
           d.style.display = "flex";
           d.style.flexDirection = "column";
@@ -761,14 +625,14 @@
 
         // Style brand, name, price-box, actions
         var brands = grid.querySelectorAll(".product-item-brand, .product-item-name, .price-box, .product-item-actions");
-        brands.forEach(function (b) {
+        brands.forEach(function(b) {
           b.style.margin = "0";
           b.style.padding = "0";
         });
 
         // Style product name links
         var nameLinks = grid.querySelectorAll(".product-item-name a");
-        nameLinks.forEach(function (link) {
+        nameLinks.forEach(function(link) {
           link.style.display = "-webkit-box";
           link.style.textDecoration = "none";
           link.style.fontWeight = "600";
@@ -781,7 +645,7 @@
 
         // Style price boxes
         var priceBoxes = grid.querySelectorAll(".price-box");
-        priceBoxes.forEach(function (box) {
+        priceBoxes.forEach(function(box) {
           box.style.display = "flex";
           box.style.flexDirection = "column";
           box.style.gap = "0.1rem";
@@ -792,14 +656,14 @@
 
         // Style price elements
         var priceElements = grid.querySelectorAll(".special-price, .old-price");
-        priceElements.forEach(function (p) {
+        priceElements.forEach(function(p) {
           p.style.margin = "0";
           p.style.lineHeight = "1.3";
         });
 
         // Style product-item-inner and actions
         var inners = grid.querySelectorAll(".product-item-inner, .product-item-actions");
-        inners.forEach(function (inner) {
+        inners.forEach(function(inner) {
           inner.style.display = "flex";
           inner.style.flexDirection = "row";
           inner.style.justifyContent = "flex-end";
@@ -808,25 +672,25 @@
         });
 
         var itemInners = grid.querySelectorAll(".product-item-inner");
-        itemInners.forEach(function (inner) {
+        itemInners.forEach(function(inner) {
           inner.style.gridArea = "cta";
           inner.style.alignSelf = "end";
         });
 
         // Style action buttons
         var primaryActions = grid.querySelectorAll(".product-item-inner .actions-primary");
-        primaryActions.forEach(function (a) {
+        primaryActions.forEach(function(a) {
           a.style.width = "auto";
         });
 
         var buttons = grid.querySelectorAll(".product-item button, .product-item a");
-        buttons.forEach(function (btn) {
+        buttons.forEach(function(btn) {
           btn.style.margin = "0";
           btn.style.padding = "0.1rem 0.3rem";
         });
 
         var allButtons = grid.querySelectorAll(".product-item-inner .action.tocart.primary, .product-item button, .product-item .action");
-        allButtons.forEach(function (btn) {
+        allButtons.forEach(function(btn) {
           btn.style.width = "auto";
           btn.style.justifyContent = "center";
           btn.style.textAlign = "center";
@@ -834,7 +698,7 @@
 
         // Style Agregar buttons specifically
         var agregarButtons = grid.querySelectorAll(".product-item-inner .action.tocart.primary");
-        agregarButtons.forEach(function (btn) {
+        agregarButtons.forEach(function(btn) {
           btn.style.backgroundColor = "#353535";
           btn.style.borderRadius = "3px";
           btn.style.color = "#ffffff";
@@ -845,35 +709,35 @@
 
         // Hide secondary actions
         var secondaryActions = grid.querySelectorAll(".product.actions.product-item-actions");
-        secondaryActions.forEach(function (a) {
+        secondaryActions.forEach(function(a) {
           a.style.display = "none";
         });
 
         // Hide installments
         var installments = grid.querySelectorAll(".installments");
-        installments.forEach(function (i) {
+        installments.forEach(function(i) {
           i.style.display = "none";
         });
 
         // Hide wishlist buttons
         var wishlist = grid.querySelectorAll(".action.towishlist");
-        wishlist.forEach(function (w) {
+        wishlist.forEach(function(w) {
           w.style.display = "none";
         });
 
         // Hide gallery controls
         var slickSlides = grid.querySelectorAll(".product-gallery .slick-track .slick-slide:not(:first-child)");
-        slickSlides.forEach(function (s) {
+        slickSlides.forEach(function(s) {
           s.style.display = "none";
         });
 
         var slickControls = grid.querySelectorAll(".product-gallery .slick-arrow, .product-gallery .slick-dots");
-        slickControls.forEach(function (c) {
+        slickControls.forEach(function(c) {
           c.style.display = "none";
         });
 
         var slickContainers = grid.querySelectorAll(".product-gallery .slick-list, .product-gallery .slick-track");
-        slickContainers.forEach(function (c) {
+        slickContainers.forEach(function(c) {
           c.style.overflow = "hidden";
           c.style.transform = "none";
         });
@@ -1076,11 +940,49 @@
       });
     }
 
+    function setupMobileCarousel() {
+      if (window.innerWidth > 768) return;
+
+      var grids = document.querySelectorAll(".widget-product-grid");
+      grids.forEach(function (grid) {
+        var itemsContainer = grid.querySelector(".product-items");
+        if (!itemsContainer) return;
+
+        if (itemsContainer.querySelector(".mobile-carousel-track")) return;
+
+        var items = itemsContainer.querySelectorAll(".product-item");
+        if (!items.length) return;
+
+        var track = document.createElement("div");
+        track.className = "mobile-carousel-track";
+        track.style.display = "flex";
+        track.style.flexWrap = "nowrap";
+        track.style.overflowX = "auto";
+        track.style.scrollSnapType = "x mandatory";
+        track.style.webkitOverflowScrolling = "touch";
+        track.style.gap = "1rem";
+        track.style.padding = "0 0.25rem";
+        track.style.boxSizing = "border-box";
+
+        items.forEach(function (item) {
+          item.style.flex = "0 0 50%";
+          item.style.scrollSnapAlign = "start";
+          track.appendChild(item);
+        });
+
+        itemsContainer.innerHTML = "";
+        itemsContainer.style.overflow = "hidden";
+        itemsContainer.style.padding = "0";
+        itemsContainer.appendChild(track);
+      });
+    }
+
     function init() {
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
       applyStyles();
+      setupMobileCarousel();
     }
 
     if (document.readyState === "loading") {
