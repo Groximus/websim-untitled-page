@@ -527,6 +527,20 @@
 
     function applyStyles() {
       // Apply all CSS transformations via JavaScript
+
+      // Ensure pseudo-element styles for .product-item .tocart inside product-item-info
+      var tocartBeforeStyle = document.getElementById("tocart-before-style");
+      if (!tocartBeforeStyle) {
+        tocartBeforeStyle = document.createElement("style");
+        tocartBeforeStyle.id = "tocart-before-style";
+        tocartBeforeStyle.textContent =
+          ".widget-product-grid .product-item-info .product-item .tocart::before{" +
+          "margin:-2px 0px 0px !important;" +
+          "font-size:20px !important;" +
+          "}";
+        document.head.appendChild(tocartBeforeStyle);
+      }
+
       var gridContainers = document.querySelectorAll(".widget-product-grid");
       
       gridContainers.forEach(function(grid) {
