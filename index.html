@@ -525,12 +525,57 @@
       return "";
     }
 
+    // Inject a strong mobile-only CSS block with !important to force carousel behavior
+    function ensureMobileCarouselCSS() {
+      if (document.getElementById("mobile-carousel-style")) return;
+
+      var style = document.createElement("style");
+      style.id = "mobile-carousel-style";
+      style.textContent = `
+        @media (max-width: 768px) {
+          .widget-product-grid.mobile-carousel-active .product-items {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+            scroll-behavior: smooth !important;
+            gap: 0.75rem !important;
+            padding: 0 0.5rem 0.5rem 0.5rem !important;
+            margin: 0 !important;
+            scroll-snap-type: x mandatory !important;
+          }
+          .widget-product-grid.mobile-carousel-active .product-items::-webkit-scrollbar {
+            display: none !important;
+          }
+          .widget-product-grid.mobile-carousel-active .product-item {
+            flex: 0 0 48% !important;
+            max-width: 48% !important;
+            scroll-snap-align: start !important;
+            box-sizing: border-box !important;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
     function applyStyles() {
       // Apply all CSS transformations via JavaScript
       var gridContainers = document.querySelectorAll(".widget-product-grid");
       var isMobile = window.innerWidth <= 768;
 
+      if (isMobile) {
+        ensureMobileCarouselCSS();
+      }
+
       gridContainers.forEach(function (grid) {
+        // Toggle helper class so CSS with !important can take over on mobile
+        if (isMobile) {
+          grid.classList.add("mobile-carousel-active");
+        } else {
+          grid.classList.remove("mobile-carousel-active");
+        }
+
         // Style product items
         var items = grid.querySelectorAll(".product-item");
         items.forEach(function (item) {
