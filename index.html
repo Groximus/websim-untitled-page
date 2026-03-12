@@ -961,12 +961,24 @@
       });
     }
 
+    function handleResponsiveLeftStyle() {
+      if (window.innerWidth >= 768) {
+        var elems = document.querySelectorAll('[style*="left: 74vw"]');
+        elems.forEach(function (el) {
+          el.style.left = "";
+        });
+      }
+    }
+
     function init() {
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
       applyStyles();
+      handleResponsiveLeftStyle();
     }
+
+    window.addEventListener("resize", handleResponsiveLeftStyle);
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", init);
