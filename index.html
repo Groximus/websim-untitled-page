@@ -559,26 +559,22 @@
           info.style.margin = "0";
           info.style.padding = "0.6rem";
           info.style.boxSizing = "border-box";
+          info.style.display = "grid";
+          info.style.gridTemplateColumns = "minmax(80px, 100px) minmax(0, 1fr)";
+          info.style.gridTemplateRows = "auto 1fr auto";
+          info.style.gridTemplateAreas = '"video video" "image info" "cta cta"';
+          info.style.columnGap = "0.5rem";
+          info.style.rowGap = "0.35rem";
+          info.style.alignItems = "start";
           info.style.width = "100%";
           info.style.maxWidth = "100%";
           info.style.height = "100%";
 
-          if (window.innerWidth <= 768) {
-            // Mobile: stack vertically to avoid cramped grid and overlapping frames
-            info.style.display = "flex";
-            info.style.flexDirection = "column";
-            info.style.alignItems = "stretch";
-            info.style.rowGap = "0.5rem";
-          } else {
-            // Desktop/tablet: keep compact grid layout
-            info.style.display = "grid";
-            info.style.gridTemplateColumns = "minmax(80px, 100px) minmax(0, 1fr)";
-            info.style.gridTemplateRows = "auto 1fr auto";
-            info.style.gridTemplateAreas = '"video video" "image info" "cta cta"';
-            info.style.columnGap = "0.5rem";
-            info.style.rowGap = "0.35rem";
-            info.style.alignItems = "start";
-          }
+          // Ensure prlabel containers inside product item info take 60% height
+          var labelContainers = info.querySelectorAll(".prlabel-container");
+          labelContainers.forEach(function(label) {
+            label.style.setProperty("height", "60%", "important");
+          });
         });
 
         // Style video wrappers
@@ -618,16 +614,8 @@
         imgPhotos.forEach(function(img) {
           img.style.width = "100%";
           img.style.maxWidth = "100%";
+          img.style.height = "80px";
           img.style.objectFit = "contain";
-
-          if (window.innerWidth <= 768) {
-            // Mobile: let images grow naturally within the card to avoid forced framing
-            img.style.height = "auto";
-            img.style.maxHeight = "140px";
-          } else {
-            // Desktop: keep compact fixed height
-            img.style.height = "80px";
-          }
         });
 
         // Style product details
@@ -958,49 +946,11 @@
       });
     }
 
-    function setupMobileCarousel() {
-      if (window.innerWidth > 768) return;
-
-      var grids = document.querySelectorAll(".widget-product-grid");
-      grids.forEach(function (grid) {
-        var itemsContainer = grid.querySelector(".product-items");
-        if (!itemsContainer) return;
-
-        if (itemsContainer.querySelector(".mobile-carousel-track")) return;
-
-        var items = itemsContainer.querySelectorAll(".product-item");
-        if (!items.length) return;
-
-        var track = document.createElement("div");
-        track.className = "mobile-carousel-track";
-        track.style.display = "flex";
-        track.style.flexWrap = "nowrap";
-        track.style.overflowX = "auto";
-        track.style.scrollSnapType = "x mandatory";
-        track.style.webkitOverflowScrolling = "touch";
-        track.style.gap = "1rem";
-        track.style.padding = "0 0.25rem";
-        track.style.boxSizing = "border-box";
-
-        items.forEach(function (item) {
-          item.style.flex = "0 0 50%";
-          item.style.scrollSnapAlign = "start";
-          track.appendChild(item);
-        });
-
-        itemsContainer.innerHTML = "";
-        itemsContainer.style.overflow = "hidden";
-        itemsContainer.style.padding = "0";
-        itemsContainer.appendChild(track);
-      });
-    }
-
     function init() {
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
       applyStyles();
-      setupMobileCarousel();
     }
 
     if (document.readyState === "loading") {
