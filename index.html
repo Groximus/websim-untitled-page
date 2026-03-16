@@ -970,12 +970,60 @@
       }
     }
 
+    function enableVerticalScrollOnCarousels() {
+      var galleries = document.querySelectorAll(".widget-product-grid .product-gallery");
+      galleries.forEach(function (gallery) {
+        var startX = 0;
+        var startY = 0;
+        var isVertical = null;
+
+        gallery.addEventListener(
+          "touchstart",
+          function (e) {
+            if (!e.touches || e.touches.length === 0) return;
+            var t = e.touches[0];
+            startX = t.clientX;
+            startY = t.clientY;
+            isVertical = null;
+          },
+          { passive: true }
+        );
+
+        gallery.addEventListener(
+          "touchmove",
+          function (e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            var t = e.touches[0];
+            var dx = Math.abs(t.clientX - startX);
+            var dy = Math.abs(t.clientY - startY);
+
+            if (isVertical === null) {
+              if (dy > dx + 2) {
+                isVertical = true;
+              } else if (dx > dy + 2) {
+                isVertical = false;
+              } else {
+                return;
+              }
+            }
+
+            if (isVertical) {
+              // Let the page scroll, but stop Slick from hijacking the gesture
+              e.stopImmediatePropagation();
+            }
+          },
+          { capture: true, passive: false }
+        );
+      });
+    }
+
     function init() {
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
       applyStyles();
       handleResponsiveLeftStyle();
+      enableVerticalScrollOnCarousels();
     }
 
     window.addEventListener("resize", handleResponsiveLeftStyle);
