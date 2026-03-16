@@ -848,6 +848,14 @@
         if (wrapper.dataset.playing === "1") return;
         wrapper.dataset.playing = "1";
 
+        // GTM event for product card video start
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "product card video"
+          });
+        } catch (e) {}
+
         var aspectBox = document.createElement("div");
         aspectBox.style.position = "relative";
         aspectBox.style.width = "100%";
