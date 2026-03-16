@@ -853,6 +853,19 @@
         if (wrapper.dataset.playing === "1") return;
         wrapper.dataset.playing = "1";
 
+        // Push GTM event for product card video start
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "Product card video",
+            eventCategory: "Product Interaction",
+            eventAction: "Video Play",
+            eventLabel: videoId || shortUrl || "",
+          });
+        } catch (e) {
+          // Fail silently if dataLayer is not available
+        }
+
         var aspectBox = document.createElement("div");
         aspectBox.style.position = "relative";
         aspectBox.style.width = "100%";
