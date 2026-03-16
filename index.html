@@ -505,10 +505,15 @@
   (function () {
     // Per-product YouTube Shorts URLs (edit these to change the video for each product)
     var videoUrl1 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoMeta1 = "";
     var videoUrl2 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoMeta2 = "";
     var videoUrl3 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoMeta3 = "";
     var videoUrl4 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoMeta4 = "";
     var videoUrl5 = "https://www.youtube.com/shorts/8qzyw6sX_sg";
+    var videoMeta5 = "";
 
     function getVideoIdFromUrl(url) {
       if (!url) return "";
@@ -847,14 +852,6 @@
       button.addEventListener("click", function () {
         if (wrapper.dataset.playing === "1") return;
         wrapper.dataset.playing = "1";
-
-        // GTM event for product card video start
-        try {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            event: "product card video"
-          });
-        } catch (e) {}
 
         var aspectBox = document.createElement("div");
         aspectBox.style.position = "relative";
