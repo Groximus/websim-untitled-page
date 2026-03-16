@@ -770,7 +770,7 @@
       });
     }
 
-    function createShortsOverlay(shortUrl) {
+    function createShortsOverlay(shortUrl, metaTitle) {
       var videoId = getVideoIdFromUrl(shortUrl);
       var embedUrl = videoId
         ? "https://www.youtube.com/embed/" + videoId + "?si=Sao_WA4PFS1u8TUf&modestbranding=1&rel=0&playsinline=1&autoplay=1"
@@ -853,18 +853,13 @@
         if (wrapper.dataset.playing === "1") return;
         wrapper.dataset.playing = "1";
 
-        // Push GTM event for product card video start
         try {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: "Product card video",
-            eventCategory: "Product Interaction",
-            eventAction: "Video Play",
-            eventLabel: videoId || shortUrl || "",
+            videoMetaTitle: metaTitle || ""
           });
-        } catch (e) {
-          // Fail silently if dataLayer is not available
-        }
+        } catch (e) {}
 
         var aspectBox = document.createElement("div");
         aspectBox.style.position = "relative";
@@ -893,13 +888,15 @@
     function insertVideoBeforePhotos() {
       var photoBlocks = document.querySelectorAll(".widget-product-grid .product.photo.product-item-photo");
       var videoMap = [videoUrl1, videoUrl2, videoUrl3, videoUrl4, videoUrl5];
+      var metaMap = [videoMeta1, videoMeta2, videoMeta3, videoMeta4, videoMeta5];
 
       photoBlocks.forEach(function (photo, index) {
         if (photo.previousElementSibling && photo.previousElementSibling.classList.contains("short-video-wrapper")) {
           return;
         }
         var urlForThisProduct = videoMap[index] || videoUrl1;
-        var wrapper = createShortsOverlay(urlForThisProduct);
+        var metaForThisProduct = metaMap[index] || "";
+        var wrapper = createShortsOverlay(urlForThisProduct, metaForThisProduct);
         photo.parentNode.insertBefore(wrapper, photo);
       });
     }
