@@ -580,11 +580,11 @@
           info.style.padding = "0.6rem";
           info.style.boxSizing = "border-box";
           info.style.display = "grid";
-          info.style.gridTemplateColumns = "100px 1fr";
+          info.style.gridTemplateColumns = "minmax(80px, 80px) minmax(0, 1fr)";
           info.style.gridTemplateRows = "auto auto auto";
           info.style.gridTemplateAreas = '"video video" "image info" "cta cta"';
-          info.style.columnGap = "0.75rem";
-          info.style.rowGap = "0.5rem";
+          info.style.columnGap = "0.5rem";
+          info.style.rowGap = "0.35rem";
           info.style.alignItems = "start";
           info.style.width = "100%";
           info.style.maxWidth = "100%";
@@ -615,7 +615,6 @@
           photo.style.margin = "0";
           photo.style.padding = "0";
           photo.style.boxSizing = "border-box";
-          photo.style.alignSelf = "start";
         });
 
         // Ensure anchor wrappers around product photos have a visible height
@@ -657,8 +656,6 @@
           d.style.gap = "0.1rem";
           d.style.fontSize = "0.8rem";
           d.style.minHeight = "0";
-          d.style.alignSelf = "start";
-          d.style.width = "100%";
         });
 
         // Style brand, name, price-box, actions
@@ -727,36 +724,42 @@
         // Style product-item-inner and actions
         var inners = grid.querySelectorAll(".product-item-inner, .product-item-actions");
         inners.forEach(function(inner) {
-          inner.style.display = "block";
+          inner.style.display = "flex";
+          inner.style.flexDirection = "column";
+          inner.style.justifyContent = "center";
+          inner.style.alignItems = "stretch";
+          inner.style.gap = "0.25rem";
           inner.style.width = "100%";
-          inner.style.margin = "0";
-          inner.style.padding = "0";
         });
 
         var itemInners = grid.querySelectorAll(".product-item-inner");
         itemInners.forEach(function(inner) {
           inner.style.gridArea = "cta";
+          inner.style.alignSelf = "stretch";
           inner.style.width = "100%";
-          inner.style.display = "block";
         });
 
         // Style action buttons
         var primaryActions = grid.querySelectorAll(".product-item-inner .actions-primary");
         primaryActions.forEach(function(a) {
           a.style.width = "100%";
-          a.style.display = "block";
+          a.style.margin = "0";
+          a.style.padding = "0";
         });
 
-        var tocartForms = grid.querySelectorAll(".product-item-inner .tocart-form");
-        tocartForms.forEach(function(form) {
+        // Style forms and fieldsets to take full width
+        var forms = grid.querySelectorAll(".product-item-inner .tocart-form");
+        forms.forEach(function(form) {
           form.style.width = "100%";
-          form.style.display = "block";
+          form.style.margin = "0";
+          form.style.padding = "0";
         });
 
         var fieldsets = grid.querySelectorAll(".product-item-inner .fieldset");
-        fieldsets.forEach(function(fs) {
-          fs.style.width = "100%";
-          fs.style.display = "block";
+        fieldsets.forEach(function(fieldset) {
+          fieldset.style.width = "100%";
+          fieldset.style.margin = "0";
+          fieldset.style.padding = "0";
         });
 
         var buttons = grid.querySelectorAll(".product-item button, .product-item a");
@@ -779,15 +782,12 @@
           btn.style.backgroundColor = "#353535";
           btn.style.borderRadius = "3px";
           btn.style.color = "#ffffff";
-          btn.style.padding = "0.5rem";
+          btn.style.padding = "0.3rem 0.6rem";
           btn.style.background = "#353535";
           btn.style.border = "none";
           btn.style.width = "100%";
           btn.style.display = "block";
-          btn.style.margin = "0";
-          btn.style.boxSizing = "border-box";
-          btn.style.fontSize = "0.9rem";
-          btn.style.fontWeight = "600";
+          btn.style.margin = "0 auto";
         });
 
         // Hide secondary actions
