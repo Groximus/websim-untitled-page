@@ -530,6 +530,17 @@
       return "";
     }
 
+    function restructureProductInfoLayout() {
+      var grids = document.querySelectorAll(".widget-product-grid .product-item-info");
+      grids.forEach(function (info) {
+        var details = info.querySelector(".product-item-details");
+        var inner = details ? details.querySelector(".product-item-inner") : null;
+        if (details && inner && inner.parentElement === details) {
+          info.appendChild(inner);
+        }
+      });
+    }
+
     function applyStyles() {
       // Apply all CSS transformations via JavaScript
 
@@ -1070,6 +1081,7 @@
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
+      restructureProductInfoLayout();
       applyStyles();
       handleResponsiveLeftStyle();
       startHighlightAgregarButtons();
