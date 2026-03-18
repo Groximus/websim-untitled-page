@@ -725,22 +725,24 @@
         var inners = grid.querySelectorAll(".product-item-inner, .product-item-actions");
         inners.forEach(function(inner) {
           inner.style.display = "flex";
-          inner.style.flexDirection = "row";
-          inner.style.justifyContent = "flex-end";
-          inner.style.alignItems = "center";
+          inner.style.flexDirection = "column";
+          inner.style.justifyContent = "center";
+          inner.style.alignItems = "stretch";
           inner.style.gap = "0.25rem";
+          inner.style.width = "100%";
         });
 
         var itemInners = grid.querySelectorAll(".product-item-inner");
         itemInners.forEach(function(inner) {
           inner.style.gridArea = "cta";
-          inner.style.alignSelf = "end";
+          inner.style.alignSelf = "stretch";
+          inner.style.width = "100%";
         });
 
         // Style action buttons
         var primaryActions = grid.querySelectorAll(".product-item-inner .actions-primary");
         primaryActions.forEach(function(a) {
-          a.style.width = "auto";
+          a.style.width = "100%";
         });
 
         var buttons = grid.querySelectorAll(".product-item button, .product-item a");
@@ -751,9 +753,10 @@
 
         var allButtons = grid.querySelectorAll(".product-item-inner .action.tocart.primary, .product-item button, .product-item .action");
         allButtons.forEach(function(btn) {
-          btn.style.width = "auto";
+          btn.style.width = "100%";
           btn.style.justifyContent = "center";
           btn.style.textAlign = "center";
+          btn.style.display = "block";
         });
 
         // Style Agregar buttons specifically
@@ -765,6 +768,9 @@
           btn.style.padding = "0.3rem 0.6rem";
           btn.style.background = "#353535";
           btn.style.border = "none";
+          btn.style.width = "100%";
+          btn.style.display = "block";
+          btn.style.margin = "0 auto";
         });
 
         // Hide secondary actions
