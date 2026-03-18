@@ -677,6 +677,12 @@
           b.style.padding = "0";
         });
 
+        // Override margin specifically for product-item-name
+        var nameBlocks = grid.querySelectorAll(".product-item-name");
+        nameBlocks.forEach(function(nb) {
+          nb.style.margin = "5px 0px -20px 0px";
+        });
+
         // Style brand-name text
         var brandNames = grid.querySelectorAll(".brand-name");
         brandNames.forEach(function(bn) {
