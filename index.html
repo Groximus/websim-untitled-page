@@ -558,6 +558,19 @@
         document.head.appendChild(tocartBeforeStyle);
       }
 
+      // Override any padding-bottom applied to product-item photos and galleries
+      var photoPaddingStyle = document.getElementById("photo-padding-override-style");
+      if (!photoPaddingStyle) {
+        photoPaddingStyle = document.createElement("style");
+        photoPaddingStyle.id = "photo-padding-override-style";
+        photoPaddingStyle.textContent =
+          ".product-item .product-item-photo > .product-item-photo, " +
+          ".product-item .product-item-photo .product-gallery { " +
+          "padding-bottom: 0 !important;" +
+          "}";
+        document.head.appendChild(photoPaddingStyle);
+      }
+
       var gridContainers = document.querySelectorAll(".widget-product-grid");
       
       gridContainers.forEach(function(grid) {
