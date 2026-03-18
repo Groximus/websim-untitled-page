@@ -748,6 +748,13 @@
           p.style.fontSize = "8px";
         });
 
+        // Set font size for final prices
+        var finalPrices = grid.querySelectorAll('[data-price-type="finalPrice"]');
+        finalPrices.forEach(function(p) {
+          p.style.fontSize = "11px";
+          p.style.lineHeight = "11px";
+        });
+
         // Style product-item-inner and actions
         var inners = grid.querySelectorAll(".product-item-inner, .product-item-actions");
         inners.forEach(function(inner) {
