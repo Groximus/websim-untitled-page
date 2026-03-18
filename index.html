@@ -617,6 +617,15 @@
           photo.style.boxSizing = "border-box";
         });
 
+        // Ensure anchor wrappers around product photos have a visible height
+        var photoLinks = grid.querySelectorAll(".product-item-photo.product-item-photo-link");
+        photoLinks.forEach(function(link) {
+          link.style.display = "block";
+          link.style.height = "auto";
+          link.style.minHeight = "80px";
+          link.style.overflow = "visible";
+        });
+
         // Style image containers and wrappers
         var imgContainers = grid.querySelectorAll(".product-image-container, .product-image-wrapper");
         imgContainers.forEach(function(c) {
