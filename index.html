@@ -533,6 +533,22 @@
     function applyStyles() {
       // Apply all CSS transformations via JavaScript
 
+      // Ensure product-item max width on mobile
+      var mobileItemMaxWidthStyle = document.getElementById("mobile-product-item-maxwidth-style");
+      if (!mobileItemMaxWidthStyle) {
+        mobileItemMaxWidthStyle = document.createElement("style");
+        mobileItemMaxWidthStyle.id = "mobile-product-item-maxwidth-style";
+        mobileItemMaxWidthStyle.textContent =
+          "@media (max-width: 767px) { " +
+          ".widget-product-grid .product-item { " +
+          "max-width:605px !important;" +
+          "width:100% !important;" +
+          "margin-left:auto !important;" +
+          "margin-right:auto !important;" +
+          "} }";
+        document.head.appendChild(mobileItemMaxWidthStyle);
+      }
+
       // Ensure pseudo-element styles for .product-item .tocart inside product-item-info
       var tocartBeforeStyle = document.getElementById("tocart-before-style");
       if (!tocartBeforeStyle) {
@@ -557,7 +573,6 @@
           item.style.padding = "0";
           item.style.boxSizing = "border-box";
           item.style.overflow = "hidden";
-          item.style.maxWidth = "100%";
           item.style.display = "flex";
           item.style.flexDirection = "column";
           item.style.borderRadius = "14px";
