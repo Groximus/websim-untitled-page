@@ -687,7 +687,11 @@
             "white-space:nowrap !important;" +
             "overflow:hidden !important;" +
             "text-overflow:ellipsis !important;" +
-            "} }";
+            "} }" +
+            ".product-item.product .price-box .price-including-tax+.price-excluding-tax, " +
+            ".product-items .product-item .price-box .price-including-tax+.price-excluding-tax { " +
+            "padding-top: 0.25rem !important;" +
+            "}";
           document.head.appendChild(mobileClampStyle);
         }
 
