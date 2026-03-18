@@ -635,6 +635,7 @@
           link.style.height = "auto";
           link.style.minHeight = "80px";
           link.style.overflow = "visible";
+          link.style.backgroundColor = "transparent";
         });
 
         // Style image containers and wrappers
@@ -676,13 +677,22 @@
           b.style.padding = "0";
         });
 
+        // Style brand-name text
+        var brandNames = grid.querySelectorAll(".brand-name");
+        brandNames.forEach(function(bn) {
+          bn.style.marginTop = "-20px";
+          bn.style.fontSize = "10px";
+          bn.style.lineHeight = "10px";
+        });
+
         // Style product name links
         var nameLinks = grid.querySelectorAll(".product-item-name a");
         nameLinks.forEach(function(link) {
           link.style.display = "-webkit-box";
           link.style.textDecoration = "none";
           link.style.fontWeight = "600";
-          link.style.lineHeight = "1.2";
+          link.style.fontSize = "10px";
+          link.style.lineHeight = "10px";
           link.style.overflow = "hidden";
           link.style.textOverflow = "ellipsis";
           link.style.webkitLineClamp = "2";
