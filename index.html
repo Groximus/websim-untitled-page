@@ -580,11 +580,11 @@
           info.style.padding = "0.6rem";
           info.style.boxSizing = "border-box";
           info.style.display = "grid";
-          info.style.gridTemplateColumns = "minmax(80px, 80px) minmax(0, 1fr)";
-          info.style.gridTemplateRows = "auto 1fr auto";
-          info.style.gridTemplateAreas = '"video info" "image info" "cta cta"';
-          info.style.columnGap = "0.5rem";
-          info.style.rowGap = "0.35rem";
+          info.style.gridTemplateColumns = "100px 1fr";
+          info.style.gridTemplateRows = "auto auto auto";
+          info.style.gridTemplateAreas = '"video video" "image info" "cta cta"';
+          info.style.columnGap = "0.75rem";
+          info.style.rowGap = "0.5rem";
           info.style.alignItems = "start";
           info.style.width = "100%";
           info.style.maxWidth = "100%";
@@ -615,6 +615,7 @@
           photo.style.margin = "0";
           photo.style.padding = "0";
           photo.style.boxSizing = "border-box";
+          photo.style.alignSelf = "start";
         });
 
         // Ensure anchor wrappers around product photos have a visible height
@@ -656,6 +657,8 @@
           d.style.gap = "0.1rem";
           d.style.fontSize = "0.8rem";
           d.style.minHeight = "0";
+          d.style.alignSelf = "start";
+          d.style.width = "100%";
         });
 
         // Style brand, name, price-box, actions
@@ -724,25 +727,36 @@
         // Style product-item-inner and actions
         var inners = grid.querySelectorAll(".product-item-inner, .product-item-actions");
         inners.forEach(function(inner) {
-          inner.style.display = "flex";
-          inner.style.flexDirection = "column";
-          inner.style.justifyContent = "center";
-          inner.style.alignItems = "stretch";
-          inner.style.gap = "0.25rem";
+          inner.style.display = "block";
           inner.style.width = "100%";
+          inner.style.margin = "0";
+          inner.style.padding = "0";
         });
 
         var itemInners = grid.querySelectorAll(".product-item-inner");
         itemInners.forEach(function(inner) {
           inner.style.gridArea = "cta";
-          inner.style.alignSelf = "stretch";
           inner.style.width = "100%";
+          inner.style.display = "block";
         });
 
         // Style action buttons
         var primaryActions = grid.querySelectorAll(".product-item-inner .actions-primary");
         primaryActions.forEach(function(a) {
           a.style.width = "100%";
+          a.style.display = "block";
+        });
+
+        var tocartForms = grid.querySelectorAll(".product-item-inner .tocart-form");
+        tocartForms.forEach(function(form) {
+          form.style.width = "100%";
+          form.style.display = "block";
+        });
+
+        var fieldsets = grid.querySelectorAll(".product-item-inner .fieldset");
+        fieldsets.forEach(function(fs) {
+          fs.style.width = "100%";
+          fs.style.display = "block";
         });
 
         var buttons = grid.querySelectorAll(".product-item button, .product-item a");
@@ -765,12 +779,15 @@
           btn.style.backgroundColor = "#353535";
           btn.style.borderRadius = "3px";
           btn.style.color = "#ffffff";
-          btn.style.padding = "0.3rem 0.6rem";
+          btn.style.padding = "0.5rem";
           btn.style.background = "#353535";
           btn.style.border = "none";
           btn.style.width = "100%";
           btn.style.display = "block";
-          btn.style.margin = "0 auto";
+          btn.style.margin = "0";
+          btn.style.boxSizing = "border-box";
+          btn.style.fontSize = "0.9rem";
+          btn.style.fontWeight = "600";
         });
 
         // Hide secondary actions
@@ -1067,6 +1084,6 @@
     }
   })();
 </script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"9e4a572e8d6cf49c","version":"2025.9.1","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"4c6229722a6346bc8eb5cb0e5eae5d41","b":1}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
