@@ -742,6 +742,12 @@
           p.style.lineHeight = "1.3";
         });
 
+        // Set smaller font size for excluding-tax prices
+        var excludingTaxPrices = grid.querySelectorAll(".price-wrapper.price-excluding-tax");
+        excludingTaxPrices.forEach(function(p) {
+          p.style.fontSize = "8px";
+        });
+
         // Style product-item-inner and actions
         var inners = grid.querySelectorAll(".product-item-inner, .product-item-actions");
         inners.forEach(function(inner) {
