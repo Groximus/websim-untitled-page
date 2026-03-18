@@ -683,7 +683,6 @@
           var mobileClampStyle = document.createElement("style");
           mobileClampStyle.id = "mobile-name-clamp-style";
           mobileClampStyle.textContent =
-            "@media (max-width: 767px) { " +
             ".widget-product-grid .product-item-name a { " +
             "display:-webkit-box !important;" +
             "-webkit-line-clamp:2 !important;" +
@@ -696,7 +695,7 @@
             "white-space:nowrap !important;" +
             "overflow:hidden !important;" +
             "text-overflow:ellipsis !important;" +
-            "} }" +
+            "} " +
             ".product-item.product .price-box .price-including-tax+.price-excluding-tax, " +
             ".product-items .product-item .price-box .price-including-tax+.price-excluding-tax { " +
             "padding-top: 0.25rem !important;" +
