@@ -669,22 +669,6 @@
           link.style.webkitBoxOrient = "vertical";
         });
 
-        // Ensure product names on mobile do not exceed 3 lines
-        if (!document.getElementById("mobile-name-clamp-style")) {
-          var mobileClampStyle = document.createElement("style");
-          mobileClampStyle.id = "mobile-name-clamp-style";
-          mobileClampStyle.textContent =
-            "@media (max-width: 767px) { " +
-            ".widget-product-grid .product-item-name a { " +
-            "display:-webkit-box !important;" +
-            "-webkit-line-clamp:3 !important;" +
-            "-webkit-box-orient:vertical !important;" +
-            "overflow:hidden !important;" +
-            "text-overflow:ellipsis !important;" +
-            "} }";
-          document.head.appendChild(mobileClampStyle);
-        }
-
         // Style price boxes
         var priceBoxes = grid.querySelectorAll(".price-box");
         priceBoxes.forEach(function(box) {
