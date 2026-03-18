@@ -1007,12 +1007,37 @@
       }
     }
 
+    var agregarHighlightRuns = 0;
+    var agregarHighlightIntervalId = null;
+
+    function applyAgregarHighlight() {
+      var buttons = document.querySelectorAll(".action.primary");
+      buttons.forEach(function (btn) {
+        if (btn.textContent && btn.textContent.trim() === "Agregar") {
+          btn.style.backgroundColor = "#353535";
+        }
+      });
+    }
+
+    function startHighlightAgregarButtons() {
+      if (agregarHighlightIntervalId !== null) return;
+      agregarHighlightIntervalId = setInterval(function () {
+        agregarHighlightRuns += 1;
+        applyAgregarHighlight();
+        if (agregarHighlightRuns >= 5) {
+          clearInterval(agregarHighlightIntervalId);
+          agregarHighlightIntervalId = null;
+        }
+      }, 1000);
+    }
+
     function init() {
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
       applyStyles();
       handleResponsiveLeftStyle();
+      startHighlightAgregarButtons();
     }
 
     window.addEventListener("resize", handleResponsiveLeftStyle);
