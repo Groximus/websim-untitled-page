@@ -677,8 +677,14 @@
             "@media (max-width: 767px) { " +
             ".widget-product-grid .product-item-name a { " +
             "display:-webkit-box !important;" +
-            "-webkit-line-clamp:3 !important;" +
+            "-webkit-line-clamp:2 !important;" +
             "-webkit-box-orient:vertical !important;" +
+            "overflow:hidden !important;" +
+            "text-overflow:ellipsis !important;" +
+            "} " +
+            ".widget-product-grid .brand-name { " +
+            "display:block !important;" +
+            "white-space:nowrap !important;" +
             "overflow:hidden !important;" +
             "text-overflow:ellipsis !important;" +
             "} }";
