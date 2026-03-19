@@ -691,6 +691,12 @@
           b.style.padding = "0";
         });
 
+        // Override margin specifically for product-item-brand
+        var brandBlocks = grid.querySelectorAll(".product-item-brand");
+        brandBlocks.forEach(function(bb) {
+          bb.style.margin = "25px 0px -10px 0px";
+        });
+
         // Override margin specifically for product-item-name
         var nameBlocks = grid.querySelectorAll(".product-item-name");
         nameBlocks.forEach(function(nb) {
@@ -820,6 +826,12 @@
         buttons.forEach(function(btn) {
           btn.style.margin = "0";
           btn.style.padding = "0.1rem 0.3rem";
+        });
+
+        // Remove padding from product-item-link
+        var productLinks = grid.querySelectorAll(".product-item-link");
+        productLinks.forEach(function(link) {
+          link.style.padding = "0";
         });
 
         var allButtons = grid.querySelectorAll(".product-item-inner .action.tocart.primary, .product-item button, .product-item .action");
