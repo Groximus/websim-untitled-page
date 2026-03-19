@@ -600,6 +600,9 @@
           item.style.flexDirection = "column";
           item.style.borderRadius = "14px";
           item.style.background = "transparent";
+          if (window.innerWidth >= 768) {
+            item.style.setProperty("height", "91%", "important");
+          }
         });
 
         // Style product items container
