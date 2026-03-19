@@ -545,7 +545,7 @@
       var isMobile = window.innerWidth < 768;
       var labelContainers = document.querySelectorAll(".widget-product-grid .prlabel-container");
       labelContainers.forEach(function (label) {
-        var heightValue = isMobile ? "89%" : "73%";
+        var heightValue = isMobile ? "89%" : "91%";
         label.style.setProperty("height", heightValue, "important");
         if (isMobile) {
           label.style.setProperty("display", "block", "important");
@@ -600,9 +600,7 @@
           item.style.flexDirection = "column";
           item.style.borderRadius = "14px";
           item.style.background = "transparent";
-          if (window.innerWidth >= 768) {
-            item.style.setProperty("height", "91%", "important");
-          }
+          item.style.height = window.innerWidth >= 768 ? "96%" : "100%";
         });
 
         // Style product items container
