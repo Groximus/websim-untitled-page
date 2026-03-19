@@ -1119,6 +1119,18 @@
       }
     }
 
+    function updateCarouselTrackPosition() {
+      var isMobile = window.innerWidth < 768;
+      var tracks = document.querySelectorAll(".product-items.widget-product-grid.centered-items.products-carousel-track");
+      tracks.forEach(function (track) {
+        if (isMobile) {
+          track.style.setProperty("left", "69vw", "important");
+        } else {
+          track.style.removeProperty("left");
+        }
+      });
+    }
+
     var agregarHighlightRuns = 0;
     var agregarHighlightIntervalId = null;
 
@@ -1150,12 +1162,14 @@
       restructureProductInfoLayout();
       applyStyles();
       handleResponsiveLeftStyle();
+      updateCarouselTrackPosition();
       updateLabelContainerHeights();
       startHighlightAgregarButtons();
     }
 
     window.addEventListener("resize", function () {
       handleResponsiveLeftStyle();
+      updateCarouselTrackPosition();
       updateLabelContainerHeights();
     });
 
