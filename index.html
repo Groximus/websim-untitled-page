@@ -541,6 +541,20 @@
       });
     }
 
+    function updateLabelContainerHeights() {
+      var isMobile = window.innerWidth < 768;
+      var labelContainers = document.querySelectorAll(".widget-product-grid .prlabel-container");
+      labelContainers.forEach(function (label) {
+        var heightValue = isMobile ? "89%" : "73%";
+        label.style.setProperty("height", heightValue, "important");
+        if (isMobile) {
+          label.style.setProperty("display", "block", "important");
+        } else {
+          label.style.removeProperty("display");
+        }
+      });
+    }
+
     function applyStyles() {
       // Apply all CSS transformations via JavaScript
 
@@ -615,11 +629,7 @@
           info.style.maxWidth = "100%";
           info.style.height = "100%";
 
-          // Ensure prlabel containers inside product item info take 95% height
-          var labelContainers = info.querySelectorAll(".prlabel-container");
-          labelContainers.forEach(function(label) {
-            label.style.setProperty("height", "95%", "important");
-          });
+          
         });
 
         // Style video wrappers
@@ -1139,10 +1149,14 @@
       restructureProductInfoLayout();
       applyStyles();
       handleResponsiveLeftStyle();
+      updateLabelContainerHeights();
       startHighlightAgregarButtons();
     }
 
-    window.addEventListener("resize", handleResponsiveLeftStyle);
+    window.addEventListener("resize", function () {
+      handleResponsiveLeftStyle();
+      updateLabelContainerHeights();
+    });
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", init);
