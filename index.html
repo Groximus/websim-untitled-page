@@ -6,92 +6,92 @@
   <style>
     /* Video Product Styles */
     .video-product .product-item {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      overflow: hidden;
-      max-width: 100%;
-      display: flex;
-      flex-direction: column;
-      border-radius: 14px;
-      background: transparent;
-      height: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      max-width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      border-radius: 14px !important;
+      background: transparent !important;
+      height: 100% !important;
     }
 
     @media (min-width: 768px) {
       .video-product .product-item {
-        height: 96%;
+        height: 96% !important;
       }
     }
 
     .video-product .product-items {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      display: flex !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
     }
 
     .video-product .product-item-info {
-      margin: 0;
-      padding: 0.6rem;
-      box-sizing: border-box;
-      display: grid;
-      background-color: transparent;
-      grid-template-columns: minmax(80px, 80px) minmax(0, 1fr);
-      grid-template-rows: auto auto auto;
+      margin: 0 !important;
+      padding: 0.6rem !important;
+      box-sizing: border-box !important;
+      display: grid !important;
+      background-color: transparent !important;
+      grid-template-columns: minmax(80px, 80px) minmax(0, 1fr) !important;
+      grid-template-rows: auto auto auto !important;
       grid-template-areas: 
         "video video"
         "image info"
-        "cta cta";
-      column-gap: 0.5rem;
-      row-gap: 0.35rem;
-      align-items: start;
-      width: 100%;
-      max-width: 100%;
-      height: 100%;
+        "cta cta" !important;
+      column-gap: 0.5rem !important;
+      row-gap: 0.35rem !important;
+      align-items: start !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
     }
 
     .video-product .short-video-wrapper {
-      grid-area: video;
-      width: 100%;
-      margin: 0;
+      grid-area: video !important;
+      width: 100% !important;
+      margin: 0 !important;
     }
 
     .video-product .product.photo.product-item-photo {
-      grid-area: image;
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-      margin: 0;
+      grid-area: image !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      margin: 0 !important;
       padding: 0 !important;
-      box-sizing: border-box;
+      box-sizing: border-box !important;
     }
 
     .video-product .product-item-photo.product-item-photo-link {
-      display: block;
-      height: auto;
-      min-height: 80px;
-      overflow: visible;
-      background-color: transparent;
-      padding: 0;
+      display: block !important;
+      height: auto !important;
+      min-height: 80px !important;
+      overflow: visible !important;
+      background-color: transparent !important;
+      padding: 0 !important;
     }
 
     .video-product .product-image-container,
     .video-product .product-image-wrapper {
-      width: 100%;
-      max-width: 100%;
+      width: 100% !important;
+      max-width: 100% !important;
     }
 
     .video-product .product-image-wrapper {
-      display: block;
-      overflow: hidden;
+      display: block !important;
+      overflow: hidden !important;
     }
 
     .video-product .product-image-photo {
-      width: 100%;
-      max-width: 100%;
-      height: 80px;
-      object-fit: contain;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 80px !important;
+      object-fit: contain !important;
     }
 
     .video-product .product-gallery {
@@ -99,72 +99,72 @@
     }
 
     .video-product .product-item-details {
-      grid-area: info;
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-      font-size: 0.8rem;
-      min-height: 0;
-      margin: 0;
-      padding: 0;
+      grid-area: info !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.1rem !important;
+      font-size: 0.8rem !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .video-product .product-item-brand {
-      margin: 25px 0px -10px 0px;
-      padding: 0;
+      margin: 25px 0px -10px 0px !important;
+      padding: 0 !important;
     }
 
     .video-product .product-item-name {
-      margin: 5px 0px -20px 0px;
-      padding: 0;
+      margin: 5px 0px -20px 0px !important;
+      padding: 0 !important;
     }
 
     .video-product .brand-name {
-      margin-top: -20px;
-      font-size: 10px;
-      line-height: 10px;
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin-top: -20px !important;
+      font-size: 10px !important;
+      line-height: 10px !important;
+      display: block !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
     }
 
     .video-product .product-item-name a {
       display: -webkit-box !important;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 10px;
-      line-height: 10px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-decoration: none !important;
+      font-weight: 600 !important;
+      font-size: 10px !important;
+      line-height: 10px !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
       -webkit-line-clamp: 2 !important;
       -webkit-box-orient: vertical !important;
     }
 
     .video-product .price-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-      font-size: 0.8rem;
-      min-height: 3rem;
-      justify-content: flex-start;
-      margin: 0;
-      padding: 0;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.1rem !important;
+      font-size: 0.8rem !important;
+      min-height: 3rem !important;
+      justify-content: flex-start !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .video-product .special-price,
     .video-product .old-price {
-      margin: 0;
-      line-height: 1.3;
+      margin: 0 !important;
+      line-height: 1.3 !important;
     }
 
     .video-product .price-wrapper.price-excluding-tax {
-      font-size: 8px;
+      font-size: 8px !important;
     }
 
     .video-product [data-price-type="finalPrice"] {
-      font-size: 11px;
-      line-height: 11px;
+      font-size: 11px !important;
+      line-height: 11px !important;
     }
 
     .video-product .price-including-tax + .price-excluding-tax {
@@ -172,66 +172,66 @@
     }
 
     .video-product .product-item-inner {
-      grid-area: cta;
-      align-self: stretch;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: stretch;
-      gap: 0.25rem;
+      grid-area: cta !important;
+      align-self: stretch !important;
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: stretch !important;
+      gap: 0.25rem !important;
     }
 
     .video-product .product-item-actions {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: stretch;
-      gap: 0.25rem;
-      width: 100%;
-      margin: 0;
-      padding: 0;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: stretch !important;
+      gap: 0.25rem !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .video-product .actions-primary {
-      width: 100%;
-      margin: 0;
-      padding: 0;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .video-product .tocart-form {
-      width: 100%;
-      margin: 0;
-      padding: 0;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .video-product .fieldset {
-      width: 100%;
-      margin: 0;
-      padding: 0;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .video-product .product-item button,
     .video-product .product-item a {
-      margin: 0;
-      padding: 0.1rem 0.3rem;
+      margin: 0 !important;
+      padding: 0.1rem 0.3rem !important;
     }
 
     .video-product .product-item-link {
-      padding: 0;
+      padding: 0 !important;
     }
 
     .video-product .action.tocart.primary {
-      width: 100%;
-      justify-content: center;
-      text-align: center;
-      display: block;
+      width: 100% !important;
+      justify-content: center !important;
+      text-align: center !important;
+      display: block !important;
       background-color: #353535 !important;
-      border-radius: 8px;
-      color: #ffffff;
-      padding: 11.5px 0px;
-      border: none;
-      margin: 0 auto;
+      border-radius: 8px !important;
+      color: #ffffff !important;
+      padding: 11.5px 0px !important;
+      border: none !important;
+      margin: 0 auto !important;
     }
 
     .video-product .action.tocart.primary::before {
@@ -242,21 +242,21 @@
     .video-product .product.actions.product-item-actions,
     .video-product .installments,
     .video-product .action.towishlist {
-      display: none;
+      display: none !important;
     }
 
     .video-product .product-gallery .slick-arrow,
     .video-product .product-gallery .slick-dots {
-      display: none;
+      display: none !important;
     }
 
     .video-product .product-gallery .slick-track .slick-slide:not(:first-child) {
-      display: none;
+      display: none !important;
     }
 
     .video-product .product-gallery .slick-list,
     .video-product .product-gallery .slick-track {
-      overflow: hidden;
+      overflow: hidden !important;
       transform: none !important;
     }
 
