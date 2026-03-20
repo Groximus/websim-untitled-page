@@ -3,9 +3,283 @@
 <head>
   <meta charset="UTF-8">
   <title></title>
+  <style>
+    /* Video Product Styles */
+    .video-product .product-item {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      background: transparent;
+      height: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .video-product .product-item {
+        height: 96%;
+      }
+    }
+
+    .video-product .product-items {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .video-product .product-item-info {
+      margin: 0;
+      padding: 0.6rem;
+      box-sizing: border-box;
+      display: grid;
+      background-color: transparent;
+      grid-template-columns: minmax(80px, 80px) minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      grid-template-areas: 
+        "video video"
+        "image info"
+        "cta cta";
+      column-gap: 0.5rem;
+      row-gap: 0.35rem;
+      align-items: start;
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+    }
+
+    .video-product .short-video-wrapper {
+      grid-area: video;
+      width: 100%;
+      margin: 0;
+    }
+
+    .video-product .product.photo.product-item-photo {
+      grid-area: image;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      margin: 0;
+      padding: 0 !important;
+      box-sizing: border-box;
+    }
+
+    .video-product .product-item-photo.product-item-photo-link {
+      display: block;
+      height: auto;
+      min-height: 80px;
+      overflow: visible;
+      background-color: transparent;
+      padding: 0;
+    }
+
+    .video-product .product-image-container,
+    .video-product .product-image-wrapper {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .video-product .product-image-wrapper {
+      display: block;
+      overflow: hidden;
+    }
+
+    .video-product .product-image-photo {
+      width: 100%;
+      max-width: 100%;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .video-product .product-gallery {
+      padding-bottom: 0 !important;
+    }
+
+    .video-product .product-item-details {
+      grid-area: info;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      font-size: 0.8rem;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .video-product .product-item-brand {
+      margin: 25px 0px -10px 0px;
+      padding: 0;
+    }
+
+    .video-product .product-item-name {
+      margin: 5px 0px -20px 0px;
+      padding: 0;
+    }
+
+    .video-product .brand-name {
+      margin-top: -20px;
+      font-size: 10px;
+      line-height: 10px;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .video-product .product-item-name a {
+      display: -webkit-box !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+    }
+
+    .video-product .price-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      font-size: 0.8rem;
+      min-height: 3rem;
+      justify-content: flex-start;
+      margin: 0;
+      padding: 0;
+    }
+
+    .video-product .special-price,
+    .video-product .old-price {
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .video-product .price-wrapper.price-excluding-tax {
+      font-size: 8px;
+    }
+
+    .video-product [data-price-type="finalPrice"] {
+      font-size: 11px;
+      line-height: 11px;
+    }
+
+    .video-product .price-including-tax + .price-excluding-tax {
+      padding-top: 0.25rem !important;
+    }
+
+    .video-product .product-item-inner {
+      grid-area: cta;
+      align-self: stretch;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      gap: 0.25rem;
+    }
+
+    .video-product .product-item-actions {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      gap: 0.25rem;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .video-product .actions-primary {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .video-product .tocart-form {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .video-product .fieldset {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .video-product .product-item button,
+    .video-product .product-item a {
+      margin: 0;
+      padding: 0.1rem 0.3rem;
+    }
+
+    .video-product .product-item-link {
+      padding: 0;
+    }
+
+    .video-product .action.tocart.primary {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      display: block;
+      background-color: #353535 !important;
+      border-radius: 8px;
+      color: #ffffff;
+      padding: 11.5px 0px;
+      border: none;
+      margin: 0 auto;
+    }
+
+    .video-product .action.tocart.primary::before {
+      margin: -2px 0px 0px !important;
+      font-size: 20px !important;
+    }
+
+    .video-product .product.actions.product-item-actions,
+    .video-product .installments,
+    .video-product .action.towishlist {
+      display: none;
+    }
+
+    .video-product .product-gallery .slick-arrow,
+    .video-product .product-gallery .slick-dots {
+      display: none;
+    }
+
+    .video-product .product-gallery .slick-track .slick-slide:not(:first-child) {
+      display: none;
+    }
+
+    .video-product .product-gallery .slick-list,
+    .video-product .product-gallery .slick-track {
+      overflow: hidden;
+      transform: none !important;
+    }
+
+    .video-product .prlabel-container.list {
+      height: 89% !important;
+      display: block !important;
+    }
+
+    @media (min-width: 768px) {
+      .video-product .prlabel-container.list {
+        height: 91% !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .video-product .product-items.widget-product-grid.centered-items.products-carousel-track {
+        left: 69vw !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<div data-content-type="row" data-appearance="contained" data-element="main"><div data-enable-parallax="0" data-parallax-speed="0.5" data-background-images="{}" data-background-type="image" data-video-loop="true" data-video-play-only-visible="true" data-video-lazy-load="true" data-video-fallback-src="" data-video-fallback-src-mobile="" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-element="inner" data-pb-style="MI5X0FX"><div data-content-type="products" data-appearance="grid" data-show-gallery="" data-show-video="" data-show-add-to-cart="" data-show-qty="" data-show-qty-controls="" data-qty-synchronized="" data-show-sku="" data-show-description="" data-show-wishlist="" data-show-compare="" data-show-brands="" data-show-brands-logo="" data-show-brands-name="" data-show-badges="1" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-grid-size-desktop="5" data-grid-size-tablet="4" data-grid-size-mobile="3" data-grid-size-mobile-small="2" data-center-items="" data-product-view-type="" data-element="main">    
+<div data-content-type="row" data-appearance="contained" data-element="main"><div data-enable-parallax="0" data-parallax-speed="0.5" data-background-images="{}" data-background-type="image" data-video-loop="true" data-video-play-only-visible="true" data-video-lazy-load="true" data-video-fallback-src="" data-video-fallback-src-mobile="" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-element="inner" data-pb-style="MI5X0FX"><div class="video-product" data-content-type="products" data-appearance="grid" data-show-gallery="" data-show-video="" data-show-add-to-cart="" data-show-qty="" data-show-qty-controls="" data-qty-synchronized="" data-show-sku="" data-show-description="" data-show-wishlist="" data-show-compare="" data-show-brands="" data-show-brands-logo="" data-show-brands-name="" data-show-badges="1" data-margins-and-padding-mobile="{}" data-hide-mobile="0" data-hide-desktop="0" data-grid-size-desktop="5" data-grid-size-tablet="4" data-grid-size-mobile="3" data-grid-size-mobile-small="2" data-center-items="" data-product-view-type="" data-element="main">    
     <div id="widget-product-grid-69985ee906f15" class="block widget block-products-list grid">
                 <div class="block-content">
             <div class="products-grid grid">
@@ -503,7 +777,7 @@
 <script>
   // Comprehensive product grid transformation script
   (function () {
-    // Per-product YouTube Shorts URLs (edit these to change the video for each product)
+    // Per-product YouTube Shorts URLs
     var videoUrl1 = "https://www.youtube.com/shorts/NgHdA3JLHIM";
     var videoMeta1 = "Base Maquillaje Rimmel London Primer Multitasker 004 x30ml";
     var videoUrl2 = "https://www.youtube.com/shorts/T8sMLW1dfW8";
@@ -531,376 +805,13 @@
     }
 
     function restructureProductInfoLayout() {
-      var grids = document.querySelectorAll(".widget-product-grid .product-item-info");
+      var grids = document.querySelectorAll(".video-product .product-item-info");
       grids.forEach(function (info) {
         var details = info.querySelector(".product-item-details");
         var inner = details ? details.querySelector(".product-item-inner") : null;
         if (details && inner && inner.parentElement === details) {
           info.appendChild(inner);
         }
-      });
-    }
-
-    function updateLabelContainerHeights() {
-      var isMobile = window.innerWidth < 768;
-      var labelContainers = document.querySelectorAll(".widget-product-grid .prlabel-container");
-      labelContainers.forEach(function (label) {
-        var heightValue = isMobile ? "89%" : "91%";
-        label.style.setProperty("height", heightValue, "important");
-        if (isMobile) {
-          label.style.setProperty("display", "block", "important");
-        } else {
-          label.style.removeProperty("display");
-        }
-      });
-    }
-
-    function applyStyles() {
-      // Apply all CSS transformations via JavaScript
-
-      // Ensure pseudo-element styles for .product-item .tocart inside product-item-info
-      var tocartBeforeStyle = document.getElementById("tocart-before-style");
-      if (!tocartBeforeStyle) {
-        tocartBeforeStyle = document.createElement("style");
-        tocartBeforeStyle.id = "tocart-before-style";
-        tocartBeforeStyle.textContent =
-          ".widget-product-grid .product-item-info button#default.action.tocart.primary::before," +
-          ".widget-product-grid .product-item-info .action.tocart.primary::before{" +
-          "margin:-2px 0px 0px !important;" +
-          "font-size:20px !important;" +
-          "}";
-        document.head.appendChild(tocartBeforeStyle);
-      }
-
-      // Override any padding-bottom applied to product-item photos and galleries
-      var photoPaddingStyle = document.getElementById("photo-padding-override-style");
-      if (!photoPaddingStyle) {
-        photoPaddingStyle = document.createElement("style");
-        photoPaddingStyle.id = "photo-padding-override-style";
-        photoPaddingStyle.textContent =
-          ".product-item .product-item-photo > .product-item-photo, " +
-          ".product-item .product-item-photo .product-gallery { " +
-          "padding-bottom: 0 !important;" +
-          "}";
-        document.head.appendChild(photoPaddingStyle);
-      }
-
-      var gridContainers = document.querySelectorAll(".widget-product-grid");
-      
-      gridContainers.forEach(function(grid) {
-        // Style product items
-        var items = grid.querySelectorAll(".product-item");
-        items.forEach(function(item) {
-          item.style.margin = "0";
-          item.style.padding = "0";
-          item.style.boxSizing = "border-box";
-          item.style.overflow = "hidden";
-          item.style.maxWidth = "100%";
-          item.style.display = "flex";
-          item.style.flexDirection = "column";
-          item.style.borderRadius = "14px";
-          item.style.background = "transparent";
-          item.style.height = window.innerWidth >= 768 ? "96%" : "100%";
-        });
-
-        // Style product items container
-        var itemsContainer = grid.querySelector(".product-items");
-        if (itemsContainer) {
-          itemsContainer.style.display = "flex";
-          itemsContainer.style.justifyContent = "center";
-          itemsContainer.style.flexWrap = "wrap";
-          itemsContainer.style.gap = "10px";
-        }
-
-        // Style product-item-info with grid layout
-        var infos = grid.querySelectorAll(".product-item-info");
-        infos.forEach(function(info) {
-          info.style.margin = "0";
-          info.style.padding = "0.6rem";
-          info.style.boxSizing = "border-box";
-          info.style.display = "grid";
-          info.style.backgroundColor = "transparent";
-          info.style.gridTemplateColumns = "minmax(80px, 80px) minmax(0, 1fr)";
-          info.style.gridTemplateRows = "auto auto auto";
-          info.style.gridTemplateAreas = '"video video" "image info" "cta cta"';
-          info.style.columnGap = "0.5rem";
-          info.style.rowGap = "0.35rem";
-          info.style.alignItems = "start";
-          info.style.width = "100%";
-          info.style.maxWidth = "100%";
-          info.style.height = "100%";
-
-          
-        });
-
-        // Style video wrappers
-        var videos = grid.querySelectorAll(".short-video-wrapper");
-        videos.forEach(function(v) {
-          v.style.gridArea = "video";
-          v.style.width = "100%";
-          v.style.margin = "0";
-        });
-
-        // Style photo containers
-        var photos = grid.querySelectorAll(".product.photo.product-item-photo");
-        photos.forEach(function(photo) {
-          photo.style.gridArea = "image";
-          photo.style.width = "100%";
-          photo.style.maxWidth = "100%";
-          photo.style.overflow = "hidden";
-          photo.style.margin = "0";
-          photo.style.padding = "0";
-          photo.style.boxSizing = "border-box";
-        });
-
-        // Ensure anchor wrappers around product photos have a visible height
-        var photoLinks = grid.querySelectorAll(".product-item-photo.product-item-photo-link");
-        photoLinks.forEach(function(link) {
-          link.style.display = "block";
-          link.style.height = "auto";
-          link.style.minHeight = "80px";
-          link.style.overflow = "visible";
-          link.style.backgroundColor = "transparent";
-        });
-
-        // Style image containers and wrappers
-        var imgContainers = grid.querySelectorAll(".product-image-container, .product-image-wrapper");
-        imgContainers.forEach(function(c) {
-          c.style.width = "100%";
-          c.style.maxWidth = "100%";
-        });
-
-        var imgWrappers = grid.querySelectorAll(".product-image-wrapper");
-        imgWrappers.forEach(function(w) {
-          w.style.display = "block";
-          w.style.overflow = "hidden";
-        });
-
-        var imgPhotos = grid.querySelectorAll(".product-image-photo");
-        imgPhotos.forEach(function(img) {
-          img.style.width = "100%";
-          img.style.maxWidth = "100%";
-          img.style.height = "80px";
-          img.style.objectFit = "contain";
-        });
-
-        // Style product details
-        var details = grid.querySelectorAll(".product-item-details");
-        details.forEach(function(d) {
-          d.style.gridArea = "info";
-          d.style.display = "flex";
-          d.style.flexDirection = "column";
-          d.style.gap = "0.1rem";
-          d.style.fontSize = "0.8rem";
-          d.style.minHeight = "0";
-        });
-
-        // Style brand, name, price-box, actions
-        var brands = grid.querySelectorAll(".product-item-brand, .product-item-name, .price-box, .product-item-actions");
-        brands.forEach(function(b) {
-          b.style.margin = "0";
-          b.style.padding = "0";
-        });
-
-        // Override margin specifically for product-item-brand
-        var brandBlocks = grid.querySelectorAll(".product-item-brand");
-        brandBlocks.forEach(function(bb) {
-          bb.style.margin = "25px 0px -10px 0px";
-        });
-
-        // Override margin specifically for product-item-name
-        var nameBlocks = grid.querySelectorAll(".product-item-name");
-        nameBlocks.forEach(function(nb) {
-          nb.style.margin = "5px 0px -20px 0px";
-        });
-
-        // Style brand-name text
-        var brandNames = grid.querySelectorAll(".brand-name");
-        brandNames.forEach(function(bn) {
-          bn.style.marginTop = "-20px";
-          bn.style.fontSize = "10px";
-          bn.style.lineHeight = "10px";
-        });
-
-        // Style product name links
-        var nameLinks = grid.querySelectorAll(".product-item-name a");
-        nameLinks.forEach(function(link) {
-          link.style.display = "-webkit-box";
-          link.style.textDecoration = "none";
-          link.style.fontWeight = "600";
-          link.style.fontSize = "10px";
-          link.style.lineHeight = "10px";
-          link.style.overflow = "hidden";
-          link.style.textOverflow = "ellipsis";
-          link.style.webkitLineClamp = "2";
-          link.style.webkitBoxOrient = "vertical";
-        });
-
-        // Ensure product names on mobile do not exceed 3 lines
-        if (!document.getElementById("mobile-name-clamp-style")) {
-          var mobileClampStyle = document.createElement("style");
-          mobileClampStyle.id = "mobile-name-clamp-style";
-          mobileClampStyle.textContent =
-            ".widget-product-grid .product-item-name a { " +
-            "display:-webkit-box !important;" +
-            "-webkit-line-clamp:2 !important;" +
-            "-webkit-box-orient:vertical !important;" +
-            "overflow:hidden !important;" +
-            "text-overflow:ellipsis !important;" +
-            "} " +
-            ".widget-product-grid .brand-name { " +
-            "display:block !important;" +
-            "white-space:nowrap !important;" +
-            "overflow:hidden !important;" +
-            "text-overflow:ellipsis !important;" +
-            "} " +
-            ".product-item.product .price-box .price-including-tax+.price-excluding-tax, " +
-            ".product-items .product-item .price-box .price-including-tax+.price-excluding-tax { " +
-            "padding-top: 0.25rem !important;" +
-            "}";
-          document.head.appendChild(mobileClampStyle);
-        }
-
-        // Style price boxes
-        var priceBoxes = grid.querySelectorAll(".price-box");
-        priceBoxes.forEach(function(box) {
-          box.style.display = "flex";
-          box.style.flexDirection = "column";
-          box.style.gap = "0.1rem";
-          box.style.fontSize = "0.8rem";
-          box.style.minHeight = "3rem";
-          box.style.justifyContent = "flex-start";
-        });
-
-        // Style price elements
-        var priceElements = grid.querySelectorAll(".special-price, .old-price");
-        priceElements.forEach(function(p) {
-          p.style.margin = "0";
-          p.style.lineHeight = "1.3";
-        });
-
-        // Set smaller font size for excluding-tax prices
-        var excludingTaxPrices = grid.querySelectorAll(".price-wrapper.price-excluding-tax");
-        excludingTaxPrices.forEach(function(p) {
-          p.style.fontSize = "8px";
-        });
-
-        // Set font size for final prices
-        var finalPrices = grid.querySelectorAll('[data-price-type="finalPrice"]');
-        finalPrices.forEach(function(p) {
-          p.style.fontSize = "11px";
-          p.style.lineHeight = "11px";
-        });
-
-        // Style product-item-inner and actions
-        var inners = grid.querySelectorAll(".product-item-inner, .product-item-actions");
-        inners.forEach(function(inner) {
-          inner.style.display = "flex";
-          inner.style.flexDirection = "column";
-          inner.style.justifyContent = "center";
-          inner.style.alignItems = "stretch";
-          inner.style.gap = "0.25rem";
-          inner.style.width = "100%";
-        });
-
-        var itemInners = grid.querySelectorAll(".product-item-inner");
-        itemInners.forEach(function(inner) {
-          inner.style.gridArea = "cta";
-          inner.style.alignSelf = "stretch";
-          inner.style.width = "100%";
-        });
-
-        // Style action buttons
-        var primaryActions = grid.querySelectorAll(".product-item-inner .actions-primary");
-        primaryActions.forEach(function(a) {
-          a.style.width = "100%";
-          a.style.margin = "0";
-          a.style.padding = "0";
-        });
-
-        // Style forms and fieldsets to take full width
-        var forms = grid.querySelectorAll(".product-item-inner .tocart-form");
-        forms.forEach(function(form) {
-          form.style.width = "100%";
-          form.style.margin = "0";
-          form.style.padding = "0";
-        });
-
-        var fieldsets = grid.querySelectorAll(".product-item-inner .fieldset");
-        fieldsets.forEach(function(fieldset) {
-          fieldset.style.width = "100%";
-          fieldset.style.margin = "0";
-          fieldset.style.padding = "0";
-        });
-
-        var buttons = grid.querySelectorAll(".product-item button, .product-item a");
-        buttons.forEach(function(btn) {
-          btn.style.margin = "0";
-          btn.style.padding = "0.1rem 0.3rem";
-        });
-
-        // Remove padding from product-item-link
-        var productLinks = grid.querySelectorAll(".product-item-link");
-        productLinks.forEach(function(link) {
-          link.style.padding = "0";
-        });
-
-        var allButtons = grid.querySelectorAll(".product-item-inner .action.tocart.primary, .product-item button, .product-item .action");
-        allButtons.forEach(function(btn) {
-          btn.style.width = "100%";
-          btn.style.justifyContent = "center";
-          btn.style.textAlign = "center";
-          btn.style.display = "block";
-        });
-
-        // Style Agregar buttons specifically
-        var agregarButtons = grid.querySelectorAll(".product-item-inner .action.tocart.primary");
-        agregarButtons.forEach(function(btn) {
-          btn.style.backgroundColor = "#353535";
-          btn.style.borderRadius = "8px";
-          btn.style.color = "#ffffff";
-          btn.style.padding = "11.5px 0px";
-          btn.style.background = "#353535";
-          btn.style.border = "none";
-          btn.style.width = "100%";
-          btn.style.display = "block";
-          btn.style.margin = "0 auto";
-        });
-
-        // Hide secondary actions
-        var secondaryActions = grid.querySelectorAll(".product.actions.product-item-actions");
-        secondaryActions.forEach(function(a) {
-          a.style.display = "none";
-        });
-
-        // Hide installments
-        var installments = grid.querySelectorAll(".installments");
-        installments.forEach(function(i) {
-          i.style.display = "none";
-        });
-
-        // Hide wishlist buttons
-        var wishlist = grid.querySelectorAll(".action.towishlist");
-        wishlist.forEach(function(w) {
-          w.style.display = "none";
-        });
-
-        // Hide gallery controls
-        var slickSlides = grid.querySelectorAll(".product-gallery .slick-track .slick-slide:not(:first-child)");
-        slickSlides.forEach(function(s) {
-          s.style.display = "none";
-        });
-
-        var slickControls = grid.querySelectorAll(".product-gallery .slick-arrow, .product-gallery .slick-dots");
-        slickControls.forEach(function(c) {
-          c.style.display = "none";
-        });
-
-        var slickContainers = grid.querySelectorAll(".product-gallery .slick-list, .product-gallery .slick-track");
-        slickContainers.forEach(function(c) {
-          c.style.overflow = "hidden";
-          c.style.transform = "none";
-        });
       });
     }
 
@@ -1110,68 +1021,14 @@
       });
     }
 
-    function handleResponsiveLeftStyle() {
-      if (window.innerWidth >= 768) {
-        var elems = document.querySelectorAll('[style*="left: 74vw"]');
-        elems.forEach(function (el) {
-          el.style.left = "";
-        });
-      }
-    }
 
-    function updateCarouselTrackPosition() {
-      var isMobile = window.innerWidth < 768;
-      var tracks = document.querySelectorAll(".product-items.widget-product-grid.centered-items.products-carousel-track");
-      tracks.forEach(function (track) {
-        if (isMobile) {
-          track.style.setProperty("left", "69vw", "important");
-        } else {
-          track.style.removeProperty("left");
-        }
-      });
-    }
-
-    var agregarHighlightRuns = 0;
-    var agregarHighlightIntervalId = null;
-
-    function applyAgregarHighlight() {
-      var buttons = document.querySelectorAll(".action.primary");
-      buttons.forEach(function (btn) {
-        if (btn.textContent && btn.textContent.trim() === "Agregar") {
-          btn.style.backgroundColor = "#353535";
-        }
-      });
-    }
-
-    function startHighlightAgregarButtons() {
-      if (agregarHighlightIntervalId !== null) return;
-      agregarHighlightIntervalId = setInterval(function () {
-        agregarHighlightRuns += 1;
-        applyAgregarHighlight();
-        if (agregarHighlightRuns >= 5) {
-          clearInterval(agregarHighlightIntervalId);
-          agregarHighlightIntervalId = null;
-        }
-      }, 1000);
-    }
 
     function init() {
       simplifyGalleries();
       insertVideoBeforePhotos();
       standardizePrices();
       restructureProductInfoLayout();
-      applyStyles();
-      handleResponsiveLeftStyle();
-      updateCarouselTrackPosition();
-      updateLabelContainerHeights();
-      startHighlightAgregarButtons();
     }
-
-    window.addEventListener("resize", function () {
-      handleResponsiveLeftStyle();
-      updateCarouselTrackPosition();
-      updateLabelContainerHeights();
-    });
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", init);
